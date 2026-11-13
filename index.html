@@ -203,7 +203,7 @@
     </div>
   </div>
 
-  <!-- 🔒 ANTI-TAMPER SCRIPT (Inspect se bachane ke liye) -->
+  <!-- 🔒 ANTI-TAMPER & BUTTON HIDER SCRIPT -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const overlay = document.getElementById('launchOverlay');
@@ -211,13 +211,26 @@
       const btn = document.getElementById('adminUnlockBtn');
       const err = document.getElementById('unlockError');
 
-      // Check if already unlocked in this session
+      // Hide floating buttons (Theme/Back) while locked
+      function hideFloatingButtons() {
+        if (sessionStorage.getItem('nexus_unlocked') !== '1') {
+          const tBtn = document.getElementById('nexusThemeToggle');
+          const bBtn = document.getElementById('nexusBackBtn');
+          if (tBtn) tBtn.style.display = 'none';
+          if (bBtn) bBtn.style.display = 'none';
+        }
+      }
+
+      // Run immediately and then repeatedly to catch dynamic injections from script.js
+      hideFloatingButtons();
+      setInterval(hideFloatingButtons, 500);
+
+      // Check if already unlocked
       if (sessionStorage.getItem('nexus_unlocked') === '1') {
         if (overlay) overlay.remove();
         return;
       }
 
-      // Server par code verify karne ka function
       async function verifyCode() {
         const code = input.value.trim();
         if (!code) return;
@@ -255,16 +268,15 @@
         if (e.key === 'Enter') verifyCode();
       });
 
-      // 🛡️ ANTI-TAMPER: Agar koi Inspect se overlay delete karega, toh page turant refresh hoga
+      // 🛡️ ANTI-TAMPER: Reload if overlay is deleted via DevTools
       setInterval(() => {
         if (sessionStorage.getItem('nexus_unlocked') !== '1') {
           const checkOverlay = document.getElementById('launchOverlay');
-          // Agar overlay nahi mila ya uski display hide kardi gayi hai
           if (!checkOverlay || checkOverlay.style.display === 'none') {
-            window.location.reload(); // Page reload karke wapas lock laga dega
+            window.location.reload();
           }
         }
-      }, 1000); // Har 1 second mein check karega
+      }, 1000);
     });
   </script>
 
