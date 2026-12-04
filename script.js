@@ -24,7 +24,7 @@ let __currentTheme = localStorage.getItem('nexus_theme') || 'dark';
 if (!THEMES.includes(__currentTheme)) __currentTheme = 'dark';
 
 // =========================================
-// PINNED SECTIONS
+// PINNED SECTIONS (reorder homepage categories)
 // =========================================
 async function applyPinnedSections() {
   if (!isHomePage()) return;
@@ -73,73 +73,26 @@ async function applyPinnedSections() {
 }
 
 // =========================================
-// SECTION LOCKS — Labs + Political (PERMANENT)
+// SECTION LOCKS (DISABLED - SITE IS LIVE)
 // =========================================
 const NEXUS_LOCKED_HREFS = ['labs.html', 'political.html'];
 
 function __nexusLockActive() {
-  return true; // Permanently locked
+  return false; // 🔥 Lock system disabled, everything is open now
 }
 
 function applySectionLocks() {
-  if (!isHomePage()) return;
-
-  if (!__nexusLockActive()) {
-    document.querySelectorAll('.categories a.card').forEach(card => {
-      card.style.pointerEvents = '';
-      card.style.position = '';
-      const ov = card.querySelector('.nexus-lock-overlay');
-      if (ov) ov.remove();
-    });
-    return;
-  }
-
-  const cards = document.querySelectorAll('.categories a.card');
-  cards.forEach(card => {
-    const href = (card.getAttribute('href') || '').trim().toLowerCase();
-    if (!NEXUS_LOCKED_HREFS.includes(href)) return;
-
-    // Block clicks
-    card.style.pointerEvents = 'none';
-    card.style.position = 'relative';
-
-    let overlay = card.querySelector('.nexus-lock-overlay');
-    if (!overlay) {
-      overlay = document.createElement('div');
-      overlay.className = 'nexus-lock-overlay';
-      overlay.style.cssText = [
-        'position:absolute','inset:0',
-        'display:flex','flex-direction:column','align-items:center','justify-content:center',
-        'background:rgba(11,10,19,0.88)',
-        'border-radius:inherit','z-index:50','text-align:center','padding:15px',
-        'pointer-events:none'
-      ].join(';');
-      
-      overlay.innerHTML = `
-        <div style="font-size:1.8rem; line-height:1; margin-bottom:8px;">⚠️</div>
-        <div style="color:#ff9f43; font-weight:700; font-size:0.9rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:6px;">Temporarily Unavailable</div>
-        <div style="color:#c8c8d8; font-size:0.8rem;">We're fixing this soon.</div>
-      `;
-      card.appendChild(overlay);
-    }
+  // Since lock is disabled, this just clears any existing overlays
+  document.querySelectorAll('.categories a.card').forEach(card => {
+    card.style.pointerEvents = '';
+    card.style.position = '';
+    const ov = card.querySelector('.nexus-lock-overlay');
+    if (ov) ov.remove();
   });
 }
 
-// 🚫 Direct URL block — labs.html / political.html
 function enforceLockRedirect() {
-  if (!__nexusLockActive()) return false;
-  const p = (__currentPage || '').toLowerCase();
-  if (!NEXUS_LOCKED_HREFS.includes(p)) return false;
-
-  document.body.innerHTML = `
-    <div style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#0b0a13; color:#fff; font-family:'Space Grotesk',sans-serif; padding:20px; text-align:center;">
-      <div style="font-size:3rem; line-height:1;">⚠️</div>
-      <h2 style="color:#ff9f43; margin:14px 0 8px; font-size:1.4rem; letter-spacing:1px;">Temporarily Unavailable</h2>
-      <p style="color:#888; font-size:0.9rem; max-width:320px; line-height:1.5; margin-bottom:22px;">We're fixing something here. Please check back later.</p>
-      <a href="index.html" style="background:#6c5ce7; color:#fff; padding:10px 22px; border-radius:10px; text-decoration:none; font-weight:600; font-size:0.9rem;">← Back to Home</a>
-    </div>
-  `;
-  return true;
+  return false; // No redirects, full access
 }
 
 function applyTheme(t) {
@@ -274,14 +227,21 @@ function addBookmarkButtons() {
     btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
     let likes = [];
-    try { likes = JSON.parse(localStorage.getItem('nexus_likes') || '[]'); } catch (e) { likes = []; }
+    try {
+      likes = JSON.parse(localStorage.getItem('nexus_likes') || '[]');
+    } catch (e) { likes = []; }
+
     if (likes.includes(id)) btn.classList.add('active');
 
     btn.addEventListener('click', function(e) {
       e.preventDefault();
       e.stopPropagation();
+
       let likes = [];
-      try { likes = JSON.parse(localStorage.getItem('nexus_likes') || '[]'); } catch (e) { likes = []; }
+      try {
+        likes = JSON.parse(localStorage.getItem('nexus_likes') || '[]');
+      } catch (e) { likes = []; }
+
       const idx = likes.indexOf(id);
       if (idx > -1) {
         likes.splice(idx, 1);
@@ -292,6 +252,7 @@ function addBookmarkButtons() {
         btn.style.transform = 'scale(1.4)';
         setTimeout(() => { btn.style.transform = ''; }, 200);
       }
+
       localStorage.setItem('nexus_likes', JSON.stringify(likes));
     });
 

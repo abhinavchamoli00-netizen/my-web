@@ -1,804 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="google-site-verification" content="askJ-CqIzxJA-LzXD1_WQZAUIK2jh_bzpk-PXKLvrfk" />
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Control Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <title>Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #0b0a13;
-      color: #fff;
-      font-family: 'Space Grotesk', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .lock-screen {
-      background: #141414;
-      padding: 35px 30px;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 380px;
-      border: 1px solid rgba(108, 92, 231, 0.25);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      text-align: center;
-    }
-    .lock-screen .brand {
-      color: #7b4fbf;
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: 4px;
-      margin-bottom: 4px;
-    }
-    .lock-screen h2 {
-      color: #a29bfe;
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-    .lock-screen p {
-      color: #888;
-      font-size: 0.82rem;
-      margin-bottom: 22px;
-    }
-    .lock-screen input {
-      width: 100%;
-      padding: 12px 15px;
-      background: #1c1b22;
-      border: 1px solid rgba(108, 92, 231, 0.3);
-      border-radius: 10px;
-      color: #fff;
-      font-size: 1rem;
-      outline: none;
-      margin-bottom: 12px;
-      font-family: inherit;
-      text-align: center;
-      letter-spacing: 4px;
-      transition: all 0.2s;
-    }
-    .lock-screen input:focus { border-color: #6c5ce7; }
-    .lock-screen input:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      background: #0f0f18;
-    }
-    .lock-screen button {
-      width: 100%;
-      padding: 12px;
-      background: #6c5ce7;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.2s;
-      letter-spacing: 1px;
-    }
-    .lock-screen button:hover:not(:disabled) { background: #4e3ec9; }
-    .lock-screen button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .lock-screen .err {
-      color: #e74c3c;
-      font-size: 0.8rem;
-      margin-top: 10px;
-      min-height: 16px;
-      line-height: 1.4;
-    }
-    .panel {
-      display: none;
-      width: 100%;
-      max-width: 700px;
-    }
-    .panel.active { display: block; }
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .panel-header h2 {
-      color: #a29bfe;
-      font-size: 1.3rem;
-    }
-    .panel-header .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .panel-header button {
-      background: #1c1b22;
-      color: #e0e0e0;
-      border: 1px solid rgba(108, 92, 231, 0.3);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.2s;
-    }
-    .panel-header button:hover { background: #2a2935; }
-    .panel-header button.danger { color: #e74c3c; border-color: rgba(231, 76, 60, 0.4); }
-    .panel-header button.danger:hover { background: rgba(231, 76, 60, 0.15); }
-    .list { display: flex; flex-direction: column; gap: 10px; }
-
-    .c-card {
-      background: #141414;
-      border-radius: 12px;
-      padding: 14px 16px;
-      border: 1px solid rgba(108, 92, 231, 0.15);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: all 0.2s ease;
-    }
-
-    .c-card.hidden-card {
-      background: #0e0e14;
-      opacity: 0.55;
-      border-color: rgba(255, 159, 67, 0.3);
-      position: relative;
-    }
-
-    .c-card.hidden-card::before {
-      content: '🚫 HIDDEN';
-      position: absolute;
-      top: -8px;
-      right: 12px;
-      background: #ff9f43;
-      color: #000;
-      font-size: 0.62rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 8px;
-      letter-spacing: 0.8px;
-    }
-
-    .c-card .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .c-card .meta { flex: 1; }
-    .c-card .who {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .c-card .av {
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #6c5ce7, #7b4fbf);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .c-card .nm { font-weight: 600; font-size: 0.85rem; color: #fff; }
-    .c-card .tm { color: #666; font-size: 0.7rem; }
-    .c-card .msg {
-      color: #ccc;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      word-wrap: break-word;
-    }
-    .c-card .btns { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
-    .c-card .btn {
-      background: rgba(108, 92, 231, 0.1);
-      color: #a29bfe;
-      border: 1px solid rgba(108, 92, 231, 0.3);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.72rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.2s;
-    }
-    .c-card .btn:hover { background: #6c5ce7; color: #fff; }
-    .c-card .btn.del {
-      background: rgba(231, 76, 60, 0.1);
-      color: #e74c3c;
-      border-color: rgba(231, 76, 60, 0.3);
-    }
-    .c-card .btn.del:hover { background: #e74c3c; color: #fff; }
-
-    .c-card .btn.hide {
-      background: rgba(255, 159, 67, 0.1);
-      color: #ff9f43;
-      border-color: rgba(255, 159, 67, 0.4);
-    }
-    .c-card .btn.hide:hover { background: #ff9f43; color: #000; }
-
-    .c-card .btn.unhide {
-      background: rgba(46, 204, 113, 0.1);
-      color: #2ecc71;
-      border-color: rgba(46, 204, 113, 0.4);
-    }
-    .c-card .btn.unhide:hover { background: #2ecc71; color: #fff; }
-
-    .existing-reply {
-      background: #1c1b22;
-      border-left: 3px solid #6c5ce7;
-      padding: 8px 12px;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.8rem;
-      color: #b8b8b8;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .existing-reply .txt { flex: 1; }
-    .existing-reply .lbl {
-      color: #a29bfe;
-      font-weight: 700;
-      font-size: 0.7rem;
-      display: block;
-      margin-bottom: 3px;
-      letter-spacing: 0.5px;
-    }
-    .existing-reply .rm {
-      background: none;
-      border: none;
-      color: #666;
-      cursor: pointer;
-      font-size: 14px;
-      padding: 0;
-    }
-    .existing-reply .rm:hover { color: #e74c3c; }
-
-    .reply-box {
-      display: none;
-      gap: 6px;
-    }
-    .reply-box.active { display: flex; }
-    .reply-box input {
-      flex: 1;
-      padding: 8px 12px;
-      background: #0f0f18;
-      border: 1px solid rgba(108, 92, 231, 0.3);
-      border-radius: 8px;
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.82rem;
-      outline: none;
-      min-width: 0;
-    }
-    .reply-box input:focus { border-color: #6c5ce7; }
-    .reply-box button {
-      background: #6c5ce7;
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .reply-box button:hover { background: #4e3ec9; }
-
-    .empty {
-      color: #666;
-      text-align: center;
-      padding: 30px;
-      font-style: italic;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="lock-screen" id="lockScreen">
-    <div class="brand">NEXUS</div>
-    <h2>Admin Control Panel</h2>
-    <p>Enter passcode to continue</p>
-    <input type="password" id="passInput" placeholder="••••" maxlength="12" />
-    <button id="unlockBtn">Unlock</button>
-    <div class="err" id="errMsg"></div>
+  <div class="personal-notice">
+    <div class="personal-notice-inner">
+      <span class="pn-icon">ℹ️</span>
+      <p>This is a <strong>personal website</strong> by a user. It does not promote, endorse, or advertise any product, brand, or third party. All content — <strong>cinema, books, games, and social media</strong> — reflects personal experiences and opinions only.</p>
+    </div>
   </div>
 
-  <div class="panel" id="panel">
-    <div class="panel-header">
-      <h2>💬 Manage Comments</h2>
-      <div class="actions">
-        <button id="refreshBtn">Refresh</button>
-        <button id="clearBtn" class="danger">Clear All</button>
-        <button id="lockBtn">Lock</button>
+  <header>
+    <a href="admin.html" class="title-link">
+      <h1>NEXUS</h1>
+    </a>
+    <p>Movies, Games & Discoveries</p>
+  </header>
+
+  <div class="update-notice">
+    📢 Last update: <span class="update-date">12 Oct 2026</span> — <a href="movies.html" class="update-link">Movies</a>
+  </div>
+
+  <section class="search-section">
+    <h2>🔎 Search Nexus</h2>
+    <div class="search-box">
+      <input type="text" id="nexusSearchInput" placeholder="Search movies, games, books, music..." autocomplete="off">
+      <span class="search-icon">🔎</span>
+    </div>
+    <div class="search-results" id="nexusSearchResults"></div>
+  </section>
+
+  <section class="categories">
+    <a href="movies.html" class="card active">
+      <div class="icon">🎬</div>
+      <h3>Movies</h3>
+      <p>Handpicked movies across genres, worth your time.</p>
+    </a>
+    <a href="games.html" class="card active">
+      <div class="icon">🎮</div>
+      <h3>Games</h3>
+      <p>Games I've played and what I actually think of them.</p>
+    </a>
+    <a href="reading.html" class="card active">
+      <div class="icon">📖</div>
+      <h3>Reading</h3>
+      <p>Books, comics & pieces of literature worth it.</p>
+    </a>
+    <a href="marvel.html" class="card active">
+      <div class="icon">🦸</div>
+      <h3>Marvel</h3>
+      <p>Every Marvel watch, ranked.</p>
+    </a>
+    <a href="profile.html" class="card active">
+      <div class="icon">👤</div>
+      <h3>My Profile</h3>
+      <p>Everything you've liked, in one place.</p>
+    </a>
+    <a href="labs.html" class="card active">
+      <div class="icon">🧪</div>
+      <h3>NEXUS Labs</h3>
+      <p>Experimental zone — random picks & cosmic wonders.</p>
+    </a>
+    <!-- Political Section Removed From Here -->
+  </section>
+
+  <div class="feedback-section">
+    <h3>📩 Send Feedback</h3>
+    <p>Found a broken link? Have a suggestion? Send us a message!</p>
+    <form id="feedbackForm">
+      <input type="text" id="feedbackName" placeholder="Your name (optional)" />
+      <textarea id="feedbackMessage" placeholder="Type your message here..." required></textarea>
+      <button type="submit" id="feedbackSubmit">Send Message</button>
+    </form>
+    <p id="feedbackStatus"></p>
+  </div>
+
+  <div class="comments-section">
+    <h4 class="comments-title">💬 Reviews</h4>
+    <div class="comment-input-box">
+      <input type="text" id="commentName" placeholder="Name (optional)" maxlength="30" />
+      <textarea id="commentMessage" placeholder="Write a review..." maxlength="300" required></textarea>
+      <button id="commentSubmit">Post</button>
+      <p id="commentStatus"></p>
+    </div>
+    <div class="comments-list" id="commentsList">
+      <p class="comments-loading">Loading...</p>
+    </div>
+  </div>
+
+  <div class="chat-backdrop" id="chatBackdrop"></div>
+
+  <div class="ai-chat-launcher" id="chatFab">
+    <div class="ai-launcher-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" fill="url(#aiGradient)"/>
+        <circle cx="9" cy="11" r="1.2" fill="#fff"/>
+        <circle cx="15" cy="11" r="1.2" fill="#fff"/>
+        <path d="M8.5 15c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="aiGradient" x1="0" y1="0" x2="24" y2="24">
+            <stop offset="0%" stop-color="#6c5ce7"/>
+            <stop offset="100%" stop-color="#7b4fbf"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <span class="ai-launcher-title">Nexus AI</span>
+    <span class="ai-launcher-pulse"></span>
+  </div>
+
+  <div class="ai-chat-widget" id="chatWidget">
+    <div class="ai-chat-header" id="chatHeader">
+      <div class="ai-chat-title">
+        <span class="ai-dot"></span>
+        <span>Nexus AI</span>
+      </div>
+      <div class="ai-chat-header-buttons">
+        <button class="ai-chat-toggle" id="chatClose" title="Close">✕</button>
       </div>
     </div>
-
-    <div style="background:#141414; border-radius:14px; padding:16px; margin-bottom:20px; border:1px solid rgba(108,92,231,0.2);">
-      <h3 style="color:#a29bfe; font-size:1rem; margin-bottom:6px;">📌 Pin Homepage Sections</h3>
-      <p style="color:#888; font-size:0.78rem; margin-bottom:14px;">Pin max 2 categories to appear at top of homepage.</p>
-      <div id="pinSections" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
-      <p id="pinStatus" style="color:#888; font-size:0.75rem; margin-top:10px; min-height:14px;"></p>
+    <div class="ai-chat-body" id="chatBody">
+      <div class="ai-chat-messages" id="chatMessages">
+        <div class="ai-msg ai-msg-bot">Hey! 👋 I'm Nexus AI. Ask me anything!</div>
+      </div>
+      <form class="ai-chat-input" id="chatForm">
+        <button type="button" class="chat-action-btn" id="voiceBtn" title="Voice input">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+        <button type="button" class="chat-action-btn" id="recommendBtn" title="Recommend from Nexus">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1L12 16.5 5.7 21l2.3-7.1-6-4.5h7.6z"/>
+          </svg>
+        </button>
+        <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off" />
+        <button type="submit" id="chatSend">➤</button>
+      </form>
     </div>
-    <div class="list" id="list"></div>
   </div>
 
-<script>
-(function() {
-  const MY_DEVICE_TOKEN = 'k9x4m2p7q8z3n6w1';
+  <footer>
+    <p class="watermark">
+      Managed by <strong>Abhinav</strong>
+      <a href="https://github.com/abhinavchamoli00-netizen" target="_blank" aria-label="GitHub"
+         style="display: inline-flex; vertical-align: middle; margin-left: 6px; width: 26px; height: 26px; border-radius: 50%; background: rgba(108, 92, 231, 0.25); border: 1px solid rgba(108, 92, 231, 0.5); color: #a29bfe; text-decoration: none; align-items: center; justify-content: center; transition: all 0.25s ease;">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width: 14px; height: 14px; fill: currentColor;">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+      <a href="https://x.com/abhinav_0999" target="_blank" aria-label="X (Twitter)"
+         style="display: inline-flex; vertical-align: middle; margin-left: 6px; width: 26px; height: 26px; border-radius: 50%; background: rgba(108, 92, 231, 0.25); border: 1px solid rgba(108, 92, 231, 0.5); color: #a29bfe; text-decoration: none; align-items: center; justify-content: center; transition: all 0.25s ease;">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width: 13px; height: 13px; fill: currentColor;">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+      <a href="https://instagram.com/abhinav_chamoli0" target="_blank" aria-label="Instagram"
+         style="display: inline-flex; vertical-align: middle; margin-left: 6px; width: 26px; height: 26px; border-radius: 50%; background: rgba(108, 92, 231, 0.25); border: 1px solid rgba(108, 92, 231, 0.5); color: #a29bfe; text-decoration: none; align-items: center; justify-content: center; transition: all 0.25s ease;">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width: 14px; height: 14px; fill: currentColor;">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+      </a>
+    </p>
+    <p class="contact">abhinavchamoli00@gmail.com</p>
+  </footer>
 
-  let LOCKED_UNTIL = 0;
-
-  async function checkLockStatus() {
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'checkLock', deviceToken: MY_DEVICE_TOKEN })
-      });
-      const data = await res.json();
-      if (data.success && data.locked && data.lockedUntil) {
-        LOCKED_UNTIL = data.lockedUntil;
-        const minsLeft = Math.ceil((data.lockedUntil - Date.now()) / 60000);
-        errMsg.textContent = `🔒 Too many failed attempts. Try again in ${minsLeft} minute${minsLeft !== 1 ? 's' : ''}.`;
-        errMsg.style.color = '#ff9f43';
-        passInput.disabled = true;
-        unlockBtn.disabled = true;
-      }
-    } catch (e) {}
-  }
-
-  const lockScreen = document.getElementById('lockScreen');
-  const panel = document.getElementById('panel');
-  const passInput = document.getElementById('passInput');
-  const unlockBtn = document.getElementById('unlockBtn');
-  const errMsg = document.getElementById('errMsg');
-  const list = document.getElementById('list');
-  const refreshBtn = document.getElementById('refreshBtn');
-  const clearBtn = document.getElementById('clearBtn');
-  const lockBtn = document.getElementById('lockBtn');
-
-  // =========================================
-  // PIN / UNPIN HOMEPAGE SECTIONS
-  // =========================================
-  const SECTIONS = [
-    { id: 'movies.html', name: '🎬 Movies' },
-    { id: 'games.html', name: '🎮 Games' },
-    { id: 'reading.html', name: '📖 Reading' },
-    { id: 'marvel.html', name: '🦸 Marvel' },
-    { id: 'listening.html', name: '🎧 Listening' },
-    { id: 'profile.html', name: '👤 Profile' },
-    { id: 'labs.html', name: '🧪 Labs' },
-    { id: 'political.html', name: '🏛️ Political' }
-  ];
-  const pinSections = document.getElementById('pinSections');
-  const pinStatus = document.getElementById('pinStatus');
-
-  async function loadPinned() {
-    const pass = sessionStorage.getItem('_adm');
-    if (!pass) return;
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pass, action: 'getPinnedSections', deviceToken: MY_DEVICE_TOKEN })
-      });
-      const data = await res.json();
-      renderPinned(data.success ? data.pinned : []);
-    } catch (e) { renderPinned([]); }
-  }
-
-  function renderPinned(pinned) {
-    pinSections.innerHTML = '';
-
-    pinned.forEach((pinId, i) => {
-      const sec = SECTIONS.find(s => s.id === pinId);
-      if (!sec) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = `📌 ${i + 1}. ${sec.name.replace(/^[^\s]+\s/, '')}`;
-      btn.style.cssText = `
-        padding:10px 8px; border-radius:10px; cursor:pointer; font-family:inherit; font-size:0.82rem;
-        border:1px solid #6c5ce7;
-        background:rgba(108,92,231,0.35);
-        color:#fff; font-weight:600;
-        transition:all 0.2s;
-      `;
-      btn.addEventListener('click', () => togglePin(sec.id, true));
-      pinSections.appendChild(btn);
-    });
-
-    SECTIONS.filter(s => !pinned.includes(s.id)).forEach(sec => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = sec.name;
-      btn.style.cssText = `
-        padding:10px 8px; border-radius:10px; cursor:pointer; font-family:inherit; font-size:0.82rem;
-        border:1px solid rgba(108,92,231,0.3);
-        background:rgba(108,92,231,0.1);
-        color:#a29bfe; font-weight:600;
-        transition:all 0.2s;
-      `;
-      btn.addEventListener('click', () => togglePin(sec.id, false));
-      pinSections.appendChild(btn);
-    });
-  }
-
-  async function togglePin(sectionId, isPinned) {
-    const pass = sessionStorage.getItem('_adm');
-    if (!pass) return;
-    pinStatus.textContent = isPinned ? 'Unpinning...' : 'Pinning...';
-    pinStatus.style.color = '#a29bfe';
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          password: pass,
-          action: isPinned ? 'unpinSection' : 'pinSection',
-          sectionId: sectionId,
-          deviceToken: MY_DEVICE_TOKEN
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        pinStatus.textContent = isPinned ? '✅ Unpinned' : '✅ Pinned';
-        pinStatus.style.color = '#2ecc71';
-        renderPinned(data.pinned || []);
-        setTimeout(() => { pinStatus.textContent = ''; }, 2500);
-      } else {
-        pinStatus.textContent = '❌ ' + (data.error || 'Failed');
-        pinStatus.style.color = '#e74c3c';
-      }
-    } catch (e) {
-      pinStatus.textContent = '❌ Network error';
-      pinStatus.style.color = '#e74c3c';
-    }
-  }
-
-  if (!sessionStorage.getItem('_adm_visit_logged')) {
-    sessionStorage.setItem('_adm_visit_logged', '1');
-    (async () => {
-      let model = '';
-      try {
-        if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-          const h = await navigator.userAgentData.getHighEntropyValues(['model']);
-          model = h.model || '';
-        }
-      } catch (e) {}
-      fetch('/api/admin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'visitAlert',
-          deviceToken: MY_DEVICE_TOKEN,
-          deviceModel: model
-        })
-      }).catch(() => {});
-    })();
-  }
-
-  let storedPass = sessionStorage.getItem('_adm') || '';
-
-  if (storedPass) verifyAndShow(storedPass);
-  else checkLockStatus();
-
-  async function verifyAndShow(pass) {
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pass, action: 'verify', deviceToken: MY_DEVICE_TOKEN })
-      });
-      const data = await res.json();
-      if (data.success) {
-        sessionStorage.setItem('_adm', pass);
-        lockScreen.style.display = 'none';
-        panel.classList.add('active');
-        renderComments(data.comments || []);
-        loadPinned();
-      } else {
-        sessionStorage.removeItem('_adm');
-        if (data.error === 'locked') {
-          if (data.lockedUntil) LOCKED_UNTIL = data.lockedUntil;
-          errMsg.textContent = '🔒 ' + (data.message || 'Too many attempts. Try again later.');
-          errMsg.style.color = '#ff9f43';
-          passInput.disabled = true;
-          unlockBtn.disabled = true;
-        }
-      }
-    } catch (e) {}
-  }
-
-  unlockBtn.addEventListener('click', async () => {
-    const pass = passInput.value.trim();
-    if (!pass) return;
-    errMsg.textContent = 'Verifying...';
-    errMsg.style.color = '#888';
-    unlockBtn.disabled = true;
-    let lockedNow = false;
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pass, action: 'verify', deviceToken: MY_DEVICE_TOKEN })
-      });
-      const data = await res.json();
-      if (data.success) {
-        sessionStorage.setItem('_adm', pass);
-        errMsg.textContent = '';
-        lockScreen.style.display = 'none';
-        panel.classList.add('active');
-        renderComments(data.comments || []);
-        loadPinned();
-      } else if (data.error === 'locked') {
-        errMsg.textContent = '🔒 ' + (data.message || 'Too many attempts. Try again later.');
-        errMsg.style.color = '#ff9f43';
-        if (data.lockedUntil) LOCKED_UNTIL = data.lockedUntil;
-        passInput.value = '';
-        passInput.disabled = true;
-        lockedNow = true;
-      } else {
-        errMsg.textContent = 'Wrong passcode';
-        errMsg.style.color = '#e74c3c';
-        passInput.value = '';
-      }
-    } catch (e) {
-      errMsg.textContent = 'Connection error';
-      errMsg.style.color = '#e74c3c';
-    } finally {
-      if (!lockedNow) unlockBtn.disabled = false;
-    }
-  });
-
-  passInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') unlockBtn.click();
-  });
-
-  function timeAgo(ts) {
-    const d = Date.now() - ts;
-    const s = Math.floor(d / 1000);
-    const m = Math.floor(s / 60);
-    const h = Math.floor(m / 60);
-    const dd = Math.floor(h / 24);
-    if (s < 30) return 'Just now';
-    if (s < 60) return s + 's ago';
-    if (m < 60) return m + 'm ago';
-    if (h < 24) return h + 'h ago';
-    if (dd < 7) return dd + 'd ago';
-    return new Date(ts).toLocaleDateString('en-IN');
-  }
-
-  function renderComments(comments) {
-    list.innerHTML = '';
-    if (!comments || comments.length === 0) {
-      const e = document.createElement('div');
-      e.className = 'empty';
-      e.textContent = 'No comments to display.';
-      list.appendChild(e);
-      return;
-    }
-
-    comments.forEach(c => {
-      const card = document.createElement('div');
-      card.className = 'c-card' + (c.hidden ? ' hidden-card' : '');
-
-      const top = document.createElement('div');
-      top.className = 'top';
-
-      const meta = document.createElement('div');
-      meta.className = 'meta';
-
-      const who = document.createElement('div');
-      who.className = 'who';
-
-      const av = document.createElement('div');
-      av.className = 'av';
-      av.textContent = (c.name || 'A').charAt(0).toUpperCase();
-
-      const nm = document.createElement('span');
-      nm.className = 'nm';
-      nm.textContent = c.name || 'Anonymous';
-
-      const tm = document.createElement('span');
-      tm.className = 'tm';
-      tm.textContent = timeAgo(c.timestamp || Date.now());
-
-      who.appendChild(av);
-      who.appendChild(nm);
-      who.appendChild(tm);
-
-      const msg = document.createElement('div');
-      msg.className = 'msg';
-      msg.textContent = c.message;
-
-      meta.appendChild(who);
-      meta.appendChild(msg);
-
-      const btns = document.createElement('div');
-      btns.className = 'btns';
-
-      const replyBtn = document.createElement('button');
-      replyBtn.className = 'btn';
-      replyBtn.textContent = c.reply ? 'Edit Reply' : 'Reply';
-      replyBtn.addEventListener('click', () => {
-        replyBox.classList.toggle('active');
-        if (replyBox.classList.contains('active')) replyInput.focus();
-      });
-
-      const hideBtn = document.createElement('button');
-      if (c.hidden) {
-        hideBtn.className = 'btn unhide';
-        hideBtn.textContent = '👁️ Unhide';
-        hideBtn.addEventListener('click', () => unhideComment(c.id));
-      } else {
-        hideBtn.className = 'btn hide';
-        hideBtn.textContent = '🚫 Hide';
-        hideBtn.addEventListener('click', () => hideComment(c.id));
-      }
-
-      const del = document.createElement('button');
-      del.className = 'btn del';
-      del.textContent = 'Delete';
-      del.addEventListener('click', () => deleteComment(c.id));
-
-      btns.appendChild(replyBtn);
-      btns.appendChild(hideBtn);
-      btns.appendChild(del);
-
-      top.appendChild(meta);
-      top.appendChild(btns);
-
-      let existingReply = null;
-      if (c.reply) {
-        existingReply = document.createElement('div');
-        existingReply.className = 'existing-reply';
-        const txt = document.createElement('div');
-        txt.className = 'txt';
-        const lbl = document.createElement('span');
-        lbl.className = 'lbl';
-        lbl.textContent = '↳ YOUR REPLY';
-        txt.appendChild(lbl);
-        txt.appendChild(document.createTextNode(c.reply));
-
-        const rm = document.createElement('button');
-        rm.className = 'rm';
-        rm.textContent = '✕';
-        rm.title = 'Remove reply';
-        rm.addEventListener('click', () => removeReply(c.id));
-
-        existingReply.appendChild(txt);
-        existingReply.appendChild(rm);
-      }
-
-      const replyBox = document.createElement('div');
-      replyBox.className = 'reply-box';
-
-      const replyInput = document.createElement('input');
-      replyInput.type = 'text';
-      replyInput.placeholder = 'Type your reply...';
-      replyInput.maxLength = 400;
-      if (c.reply) replyInput.value = c.reply;
-
-      const sendReply = document.createElement('button');
-      sendReply.textContent = c.reply ? 'Update' : 'Send';
-      sendReply.addEventListener('click', () => {
-        const txt = replyInput.value.trim();
-        if (!txt) return;
-        sendReply.disabled = true;
-        sendReply.textContent = 'Saving...';
-        sendReplyAction(c.id, txt);
-      });
-
-      replyInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') sendReply.click();
-      });
-
-      replyBox.appendChild(replyInput);
-      replyBox.appendChild(sendReply);
-
-      card.appendChild(top);
-      if (existingReply) card.appendChild(existingReply);
-      card.appendChild(replyBox);
-      list.appendChild(card);
-    });
-  }
-
-  async function deleteComment(id) {
-    const pass = sessionStorage.getItem('_adm');
-    if (!pass) return;
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pass, action: 'delete', commentId: id, deviceToken: MY_DEVICE_TOKEN })
-      });
-      const data = await res.json();
-      if (data.success) renderComments(data.comments || []);
-    } catch (e) {}
-  }
-
-  async function hideComment(id) {
-    const pass = sessionStorage.getItem('_adm');
-    if (!pass) return;
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pass, action: 'hide', commentId: id, deviceToken: MY_DEVICE_TOKEN })
-      });
-      const data = await res.json();
-      if (data.success) renderComments(data.comments || []);
-    } catch (e) {}
-  }
-
-  async function unhideComment(id) {
-    const pass = sessionStorage.getItem('_adm');
-    if (!pass) return;
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pass, action: 'unhide', commentId: id, deviceToken: MY_DEVICE_TOKEN })
-      });
-      const data = await res.json();
-      if (data.success) renderComments(data.comments || []);
-    } catch (e) {}
-  }
-
-  async function removeReply(id) {
-    if (!confirm('Remove your reply?')) return;
-    const pass = sessionStorage.getItem('_adm');
-    if (!pass) return;
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pass, action: 'unreply', commentId: id, deviceToken: MY_DEVICE_TOKEN })
-      });
-      const data = await res.json();
-      if (data.success) renderComments(data.comments || []);
-    } catch (e) {}
-  }
-
-  async function sendReplyAction(id, text) {
-    const pass = sessionStorage.getItem('_adm');
-    if (!pass) return;
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pass, action: 'reply', commentId: id, replyText: text, deviceToken: MY_DEVICE_TOKEN })
-      });
-      const data = await res.json();
-      if (data.success) renderComments(data.comments || []);
-    } catch (e) {}
-  }
-
-  refreshBtn.addEventListener('click', () => {
-    const pass = sessionStorage.getItem('_adm');
-    if (pass) verifyAndShow(pass);
-  });
-
-  clearBtn.addEventListener('click', async () => {
-    if (!confirm('Delete ALL comments? This cannot be undone.')) return;
-    const pass = sessionStorage.getItem('_adm');
-    if (!pass) return;
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pass, action: 'clear', deviceToken: MY_DEVICE_TOKEN })
-      });
-      const data = await res.json();
-      if (data.success) renderComments([]);
-    } catch (e) {}
-  });
-
-  lockBtn.addEventListener('click', () => {
-    sessionStorage.removeItem('_adm');
-    location.reload();
-  });
-})();
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
