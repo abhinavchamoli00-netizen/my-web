@@ -73,16 +73,16 @@ async function applyPinnedSections() {
 }
 
 // =========================================
-// SECTION LOCKS (DISABLED - SITE IS LIVE)
+// SECTION LOCKS — PERMANENTLY DISABLED
 // =========================================
-const NEXUS_LOCKED_HREFS = ['labs.html', 'political.html'];
+const NEXUS_LOCKED_HREFS = []; // Array is empty so no section will ever lock
 
 function __nexusLockActive() {
-  return false; // 🔥 Lock system disabled, everything is open now
+  return false; // Lock system completely disabled
 }
 
 function applySectionLocks() {
-  // Since lock is disabled, this just clears any existing overlays
+  // Clear any overlays if they exist from previous sessions
   document.querySelectorAll('.categories a.card').forEach(card => {
     card.style.pointerEvents = '';
     card.style.position = '';
