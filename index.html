@@ -19,7 +19,7 @@
   </div>
 
   <header>
-    <a href="admin.html" class="title-link">
+    <a href="index.html" class="title-link">
       <h1>NEXUS</h1>
     </a>
     <p>Movies, Games & Discoveries</p>
@@ -69,7 +69,8 @@
       <h3>NEXUS Labs</h3>
       <p>Experimental zone — random picks & cosmic wonders.</p>
     </a>
-    
+  </section>
+
   <div class="feedback-section">
     <h3>📩 Send Feedback</h3>
     <p>Found a broken link? Have a suggestion? Send us a message!</p>
@@ -173,106 +174,6 @@
     </p>
     <p class="contact">abhinavchamoli00@gmail.com</p>
   </footer>
-
-  <!-- 🔒 2027 LAUNCH OVERLAY -->
-  <div id="launchOverlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0b0a13; z-index: 2147483647; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; padding: 20px; text-align: center;">
-    
-    <div style="font-size: 3rem; margin-bottom: 10px;">🚀</div>
-    <h1 style="color: #a29bfe; font-size: 2rem; margin-bottom: 10px; letter-spacing: 2px;">NEXUS 2.0</h1>
-    <h2 style="color: #ffffff; font-size: 1.4rem; margin-bottom: 15px;">Launching on 1 January 2027</h2>
-    
-    <p style="color: #888; font-size: 0.95rem; line-height: 1.6; max-width: 400px; margin-bottom: 30px;">
-      We are migrating to a new secure infrastructure and rebuilding the platform from scratch. Please check back on New Year's Day 2027.
-    </p>
-
-    <!-- 👑 ADMIN ENTRY BOX -->
-    <div style="background: #141414; padding: 25px; border-radius: 16px; border: 1px solid rgba(108, 92, 231, 0.3); width: 100%; max-width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-      <h3 style="color: #ff9f43; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 15px;">Only Admin Entry</h3>
-      
-      <input type="password" id="adminCodeInput" placeholder="Enter Code" style="width: 100%; padding: 12px; background: #1c1b22; border: 1px solid rgba(108, 92, 231, 0.4); border-radius: 8px; color: #fff; text-align: center; letter-spacing: 5px; font-size: 1.1rem; outline: none; margin-bottom: 15px;">
-      
-      <button id="adminUnlockBtn" style="width: 100%; padding: 12px; background: #6c5ce7; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s;">Unlock Site</button>
-      
-      <p id="unlockError" style="color: #e74c3c; font-size: 0.75rem; margin-top: 10px; min-height: 15px;"></p>
-    </div>
-  </div>
-
-  <!-- 🔒 ANTI-TAMPER & BUTTON HIDER SCRIPT -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const overlay = document.getElementById('launchOverlay');
-      const input = document.getElementById('adminCodeInput');
-      const btn = document.getElementById('adminUnlockBtn');
-      const err = document.getElementById('unlockError');
-
-      // Hide floating buttons (Theme/Back) while locked
-      function hideFloatingButtons() {
-        if (sessionStorage.getItem('nexus_unlocked') !== '1') {
-          const tBtn = document.getElementById('nexusThemeToggle');
-          const bBtn = document.getElementById('nexusBackBtn');
-          if (tBtn) tBtn.style.display = 'none';
-          if (bBtn) bBtn.style.display = 'none';
-        }
-      }
-
-      // Run immediately and then repeatedly to catch dynamic injections from script.js
-      hideFloatingButtons();
-      setInterval(hideFloatingButtons, 500);
-
-      // Check if already unlocked
-      if (sessionStorage.getItem('nexus_unlocked') === '1') {
-        if (overlay) overlay.remove();
-        return;
-      }
-
-      async function verifyCode() {
-        const code = input.value.trim();
-        if (!code) return;
-
-        btn.textContent = 'Verifying...';
-        btn.disabled = true;
-        err.textContent = '';
-
-        try {
-          const res = await fetch('/api/unlock', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ password: code })
-          });
-          const data = await res.json();
-
-          if (data.success) {
-            sessionStorage.setItem('nexus_unlocked', '1');
-            if (overlay) overlay.remove();
-          } else {
-            err.textContent = '❌ Invalid Code';
-            input.value = '';
-            btn.textContent = 'Unlock Site';
-            btn.disabled = false;
-          }
-        } catch (e) {
-          err.textContent = '❌ Network Error';
-          btn.textContent = 'Unlock Site';
-          btn.disabled = false;
-        }
-      }
-
-      btn.addEventListener('click', verifyCode);
-      input.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') verifyCode();
-      });
-
-      // 🛡️ ANTI-TAMPER: Reload if overlay is deleted via DevTools
-      setInterval(() => {
-        if (sessionStorage.getItem('nexus_unlocked') !== '1') {
-          const checkOverlay = document.getElementById('launchOverlay');
-          if (!checkOverlay || checkOverlay.style.display === 'none') {
-            window.location.reload();
-          }
-        }
-      }, 1000);
-    });
-  </script>
 
   <script src="script.js"></script>
 </body>
