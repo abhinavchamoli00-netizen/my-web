@@ -1273,3 +1273,189 @@ html.theme-day .nexus2-banner {
     padding: 3px 10px;
   }
 }
+/* ============ 4D GLOWING CINEMA HEADING ============ */
+.cinema-hero {
+  position: relative;
+  text-align: center;
+  padding: 50px 20px 30px;
+  perspective: 1200px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, rgba(131,56,236,0.15) 0%, transparent 70%);
+}
+
+.cinema-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.8rem, 10vw, 7rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  margin: 0;
+  background: linear-gradient(135deg,
+    #ff006e 0%, #8338ec 20%, #3a86ff 40%,
+    #06ffa5 60%, #ffbe0b 80%, #ff006e 100%);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: cinemaFlow 4s ease infinite, cinemaFloat3D 6s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 15px rgba(131, 56, 236, 0.85))
+    drop-shadow(0 0 35px rgba(58, 134, 255, 0.65))
+    drop-shadow(0 0 70px rgba(255, 0, 110, 0.45));
+  transform-style: preserve-3d;
+  position: relative;
+  z-index: 2;
+  user-select: none;
+}
+
+/* Glowing aura behind text */
+.cinema-hero::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75%; height: 75%;
+  background: radial-gradient(circle,
+    rgba(131,56,236,0.45),
+    rgba(58,134,255,0.25) 40%,
+    transparent 70%);
+  filter: blur(70px);
+  animation: cinemaPulse 3s ease-in-out infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Light sweep effect */
+.cinema-hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255,255,255,0.15),
+    transparent);
+  animation: cinemaSweep 4.5s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes cinemaFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@keyframes cinemaFloat3D {
+  0%, 100% { transform: rotateX(0) rotateY(0) translateZ(0) scale(1); }
+  25%      { transform: rotateX(6deg) rotateY(-8deg) translateZ(25px) scale(1.02); }
+  50%      { transform: rotateX(0) rotateY(8deg) translateZ(35px) scale(1.04); }
+  75%      { transform: rotateX(-6deg) rotateY(-5deg) translateZ(25px) scale(1.02); }
+}
+
+@keyframes cinemaPulse {
+  0%, 100% { opacity: 0.55; transform: translate(-50%,-50%) scale(1); }
+  50%      { opacity: 0.95; transform: translate(-50%,-50%) scale(1.15); }
+}
+
+@keyframes cinemaSweep {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Mobile friendly */
+@media (max-width: 600px) {
+  .cinema-hero { padding: 30px 10px 20px; }
+  .cinema-title { letter-spacing: 0.12em; }
+}
+/* ============ 4D GLOWING CINEMA HEADING ============ */
+.cinema-hero {
+  position: relative;
+  text-align: center;
+  padding: 55px 20px 40px;
+  perspective: 1200px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, rgba(131,56,236,0.15) 0%, transparent 70%);
+}
+
+.cinema-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.8rem, 11vw, 7.5rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  margin: 0;
+  background: linear-gradient(135deg,
+    #ff006e 0%, #8338ec 20%, #3a86ff 40%,
+    #06ffa5 60%, #ffbe0b 80%, #ff006e 100%);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: cinemaFlow 4s ease infinite, cinemaFloat3D 6s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 15px rgba(131, 56, 236, 0.85))
+    drop-shadow(0 0 35px rgba(58, 134, 255, 0.65))
+    drop-shadow(0 0 70px rgba(255, 0, 110, 0.45));
+  transform-style: preserve-3d;
+  position: relative;
+  z-index: 2;
+  user-select: none;
+}
+
+.cinema-hero::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75%; height: 75%;
+  background: radial-gradient(circle,
+    rgba(131,56,236,0.45),
+    rgba(58,134,255,0.25) 40%,
+    transparent 70%);
+  filter: blur(70px);
+  animation: cinemaPulse 3s ease-in-out infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cinema-hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255,255,255,0.15),
+    transparent);
+  animation: cinemaSweep 4.5s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes cinemaFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@keyframes cinemaFloat3D {
+  0%, 100% { transform: rotateX(0) rotateY(0) translateZ(0) scale(1); }
+  25%      { transform: rotateX(6deg) rotateY(-8deg) translateZ(25px) scale(1.02); }
+  50%      { transform: rotateX(0) rotateY(8deg) translateZ(35px) scale(1.04); }
+  75%      { transform: rotateX(-6deg) rotateY(-5deg) translateZ(25px) scale(1.02); }
+}
+
+@keyframes cinemaPulse {
+  0%, 100% { opacity: 0.55; transform: translate(-50%,-50%) scale(1); }
+  50%      { opacity: 0.95; transform: translate(-50%,-50%) scale(1.15); }
+}
+
+@keyframes cinemaSweep {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+@media (max-width: 600px) {
+  .cinema-hero { padding: 35px 10px 25px; }
+  .cinema-title { letter-spacing: 0.12em; }
+}
