@@ -313,7 +313,10 @@ section h2 {
 }
 .chat-backdrop.active { display: block; }
 .ai-chat-launcher {
-  position: fixed; top: 70px; right: 15px;
+  position: fixed;
+  bottom: 22px;
+  right: 15px;
+  top: auto;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 14px 6px 6px;
   background: linear-gradient(135deg, #6c5ce7, #7b4fbf);
@@ -508,7 +511,7 @@ html.theme-amoled .ai-chat-widget { background-color: #000000; }
   .movie-detail h1 { font-size: 2rem; }
   .posts-section { margin: 15px 12px; padding: 16px 18px; }
   .posts-title { font-size: 1.2rem; }
-  .ai-chat-launcher { top: 65px; right: 10px; }
+  .ai-chat-launcher { bottom: 16px; right: 10px; top: auto; }
   .ai-msg { max-width: 85%; }
   .personal-notice { padding: 8px 12px; }
   .personal-notice p { font-size: 0.72rem; }
@@ -1276,13 +1279,12 @@ html.theme-day .nexus2-banner {
 }
 
 /* =========================================
-   CINEMA — POSTER COLLAGE HERO
+   CINEMA — SVG POSTER HERO (TOP OF SITE)
    ========================================= */
 .cinema-hero {
   position: relative;
   text-align: center;
-  padding: 70px 16px 55px;
-  perspective: 900px;
+  padding: 34px 12px 28px;
   overflow: hidden;
   background: radial-gradient(ellipse at center,
     rgba(108, 92, 231, 0.26) 0%,
@@ -1290,66 +1292,51 @@ html.theme-day .nexus2-banner {
     transparent 75%);
 }
 
-.cinema-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(3.2rem, 15vw, 11rem);
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  line-height: 1;
-  margin: 0;
+.cinema-title-wrap {
   display: inline-block;
-
-  /* 15 posters — 5 × 3 grid, letters ke andar dikhenge */
-  background-image:
-    url('images/movies/inception.jpg.jpg'),
-    url('images/movies/interstellar.jpg.jpg'),
-    url('images/movies/fightclub.jpg.jpg'),
-    url('images/movies/forrestgump.jpg.jpg'),
-    url('images/movies/matrix.jpg.jpg'),
-    url('images/movies/shutterisland.jpg.jpg'),
-    url('images/movies/tenet.jpg.jpg'),
-    url('images/movies/theprestige.jpg.jpg'),
-    url('images/movies/memento.jpg.jpg'),
-    url('images/movies/martian.jpg.jpg'),
-    url('images/movies/shawshank.jpg.jpg'),
-    url('images/movies/seven.jpg.jpg'),
-    url('images/movies/socialnetwork.jpg.jpg'),
-    url('images/movies/apollo13.jpg.jpg'),
-    url('images/movies/spiderman2.jpg.jpg');
-  background-size:
-    20% 33.34%, 20% 33.34%, 20% 33.34%, 20% 33.34%, 20% 33.34%,
-    20% 33.34%, 20% 33.34%, 20% 33.34%, 20% 33.34%, 20% 33.34%,
-    20% 33.34%, 20% 33.34%, 20% 33.34%, 20% 33.34%, 20% 33.34%;
-  background-position:
-    0% 0%,   25% 0%,   50% 0%,   75% 0%,   100% 0%,
-    0% 50%,  25% 50%,  50% 50%,  75% 50%,  100% 50%,
-    0% 100%, 25% 100%, 50% 100%, 75% 100%, 100% 100%;
-  background-repeat: no-repeat;
-  background-color: #2d1b7a;
-
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-
-  /* 1) Write-in reveal → 2) permanent 3D float */
-  animation:
-    cinemaWrite 1.9s cubic-bezier(.22,.9,.3,1) .15s both,
-    cinemaFloat3D 8s ease-in-out 2.2s infinite;
-
+  max-width: 1040px;
+  width: 100%;
+  perspective: 900px;
+  animation: cinemaFloat3D 7.5s ease-in-out 2.2s infinite;
   filter:
-    drop-shadow(3px 3px 0 rgba(74, 63, 191, 0.9))
-    drop-shadow(6px 6px 0 rgba(45, 27, 122, 0.55))
-    drop-shadow(0 0 18px rgba(108, 92, 231, 0.75))
+    drop-shadow(3px 3px 0 rgba(74, 63, 191, 0.85))
+    drop-shadow(0 0 18px rgba(108, 92, 231, 0.80))
     drop-shadow(0 0 50px rgba(123, 79, 191, 0.45));
-
-  transform-style: preserve-3d;
-  position: relative;
-  z-index: 2;
-  user-select: none;
-  will-change: transform, clip-path, opacity;
 }
 
+.cinema-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  clip-path: inset(0 100% 0 0);
+  animation: cinemaReveal 1.9s cubic-bezier(.22,.9,.3,1) .15s forwards;
+}
+
+/* Write-in reveal from left to right */
+@keyframes cinemaReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.2;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+/* Permanent subtle 3D float */
+@keyframes cinemaFloat3D {
+  0%, 100% { transform: rotateX(0deg) rotateY(0deg) translateZ(0) scale(1); }
+  25%      { transform: rotateX(5deg) rotateY(-5deg) translateZ(18px) scale(1.015); }
+  50%      { transform: rotateX(0deg) rotateY(5deg) translateZ(26px) scale(1.025); }
+  75%      { transform: rotateX(-5deg) rotateY(-4deg) translateZ(18px) scale(1.015); }
+}
+
+/* Soft purple aura behind */
 .cinema-hero::before {
   content: '';
   position: absolute;
@@ -1362,10 +1349,11 @@ html.theme-day .nexus2-banner {
     transparent 72%);
   filter: blur(70px);
   animation: cinemaPulse 4s ease-in-out infinite;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
 }
 
+/* Slow light sweep */
 .cinema-hero::after {
   content: '';
   position: absolute;
@@ -1373,35 +1361,11 @@ html.theme-day .nexus2-banner {
   width: 55%; height: 100%;
   background: linear-gradient(90deg,
     transparent,
-    rgba(162, 155, 254, 0.15),
+    rgba(162, 155, 254, 0.14),
     transparent);
   animation: cinemaSweep 5.5s linear infinite;
   pointer-events: none;
-  z-index: 3;
-}
-
-/* Left→right wipe + letters spread = "being written" */
-@keyframes cinemaWrite {
-  0% {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-    letter-spacing: 0.42em;
-    transform: translateY(14px) scale(1.06);
-  }
-  55% { opacity: 1; }
-  100% {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-    letter-spacing: 0.22em;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes cinemaFloat3D {
-  0%, 100% { transform: rotateX(0deg) rotateY(0deg) translateZ(0) scale(1); }
-  25%      { transform: rotateX(5deg) rotateY(-6deg) translateZ(22px) scale(1.02); }
-  50%      { transform: rotateX(0deg) rotateY(6deg) translateZ(30px) scale(1.035); }
-  75%      { transform: rotateX(-5deg) rotateY(-4deg) translateZ(22px) scale(1.02); }
+  z-index: 1;
 }
 
 @keyframes cinemaPulse {
@@ -1415,6 +1379,11 @@ html.theme-day .nexus2-banner {
 }
 
 @media (max-width: 600px) {
-  .cinema-hero { padding: 45px 10px 35px; }
-  .cinema-title { letter-spacing: 0.18em; }
+  .cinema-hero { padding: 26px 8px 22px; }
+  .cinema-title-wrap {
+    filter:
+      drop-shadow(2px 2px 0 rgba(74, 63, 191, 0.85))
+      drop-shadow(0 0 12px rgba(108, 92, 231, 0.75))
+      drop-shadow(0 0 30px rgba(123, 79, 191, 0.4));
+  }
 }

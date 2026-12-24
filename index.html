@@ -11,10 +11,59 @@
 </head>
 <body>
 
-  <!-- ✨ Sabse pehle CINEMA — website ki shuruaat -->
-  <section class="cinema-hero">
-    <h1 class="cinema-title">CINEMA</h1>
-  </section>
+  <!-- ✨ Sabse pehle CINEMA — poster letters + write-in animation -->
+  <div class="cinema-hero">
+    <div class="cinema-title-wrap">
+      <svg class="cinema-svg" viewBox="0 0 1000 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CINEMA">
+        <defs>
+          <!-- Base cinematic gradient fallback -->
+          <linearGradient id="cinemaBaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6c5ce7"/>
+            <stop offset="45%" stop-color="#4a3fbf"/>
+            <stop offset="100%" stop-color="#1a0f3d"/>
+          </linearGradient>
+
+          <!-- Subtle tint over posters -->
+          <linearGradient id="cinemaTintGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#a29bfe" stop-opacity="0.18"/>
+            <stop offset="55%" stop-color="#0b0a13" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#0b0a13" stop-opacity="0.45"/>
+          </linearGradient>
+
+          <!-- 8 vertical movie posters across CINEMA -->
+          <pattern id="cinemaPosters" patternUnits="userSpaceOnUse" width="1000" height="240">
+            <rect width="1000" height="240" fill="url(#cinemaBaseGrad)"/>
+
+            <!-- Each poster cell: 125 x 240 (vertical 2:3-ish) -->
+            <image href="images/movies/inception.jpg.jpg"      x="0"   y="0" width="125" height="240" preserveAspectRatio="xMidYMid slice"/>
+            <image href="images/movies/interstellar.jpg.jpg"   x="125" y="0" width="125" height="240" preserveAspectRatio="xMidYMid slice"/>
+            <image href="images/movies/fightclub.jpg.jpg"      x="250" y="0" width="125" height="240" preserveAspectRatio="xMidYMid slice"/>
+            <image href="images/movies/theprestige.jpg.jpg"    x="375" y="0" width="125" height="240" preserveAspectRatio="xMidYMid slice"/>
+            <image href="images/movies/shutterisland.jpg.jpg"  x="500" y="0" width="125" height="240" preserveAspectRatio="xMidYMid slice"/>
+            <image href="images/movies/tenet.jpg.jpg"          x="625" y="0" width="125" height="240" preserveAspectRatio="xMidYMid slice"/>
+            <image href="images/movies/matrix.jpg.jpg"         x="750" y="0" width="125" height="240" preserveAspectRatio="xMidYMid slice"/>
+            <image href="images/movies/shawshank.jpg.jpg"      x="875" y="0" width="125" height="240" preserveAspectRatio="xMidYMid slice"/>
+
+            <!-- Tint for readability/glow -->
+            <rect width="1000" height="240" fill="url(#cinemaTintGrad)"/>
+
+            <!-- Slow pan inside letters -->
+            <animateTransform attributeName="patternTransform" type="translate"
+              values="0 0; -18 0; 0 0" dur="9s" repeatCount="indefinite"/>
+          </pattern>
+        </defs>
+
+        <!-- The word CINEMA filled with poster pattern -->
+        <text x="500" y="180"
+              text-anchor="middle"
+              font-family="'Space Grotesk', sans-serif"
+              font-weight="800"
+              font-size="185"
+              style="letter-spacing: 14px;"
+              fill="url(#cinemaPosters)">CINEMA</text>
+      </svg>
+    </div>
+  </div>
 
   <div class="personal-notice">
     <div class="personal-notice-inner">
