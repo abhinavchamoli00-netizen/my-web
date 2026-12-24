@@ -1279,29 +1279,42 @@ html.theme-day .nexus2-banner {
 }
 
 /* =========================================
-   CINEMA — SVG POSTER HERO (TOP OF SITE)
+   CINEMA — TOP HERO + INTERSTELLAR SNOW
    ========================================= */
 .cinema-hero {
   position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 2px 6px 10px;
   text-align: center;
-  padding: 34px 12px 28px;
   overflow: hidden;
-  background: radial-gradient(ellipse at center,
-    rgba(108, 92, 231, 0.26) 0%,
-    rgba(60, 40, 130, 0.10) 45%,
-    transparent 75%);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(140, 195, 255, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(108, 92, 231, 0.24) 0%, transparent 70%);
+  min-height: 120px;
+}
+
+.cinema-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
 }
 
 .cinema-title-wrap {
+  position: relative;
+  z-index: 2;
   display: inline-block;
-  max-width: 1040px;
+  max-width: 1020px;
   width: 100%;
   perspective: 900px;
   animation: cinemaFloat3D 7.5s ease-in-out 2.2s infinite;
   filter:
-    drop-shadow(3px 3px 0 rgba(74, 63, 191, 0.85))
-    drop-shadow(0 0 18px rgba(108, 92, 231, 0.80))
-    drop-shadow(0 0 50px rgba(123, 79, 191, 0.45));
+    drop-shadow(0 0 14px rgba(150, 205, 255, 0.65))
+    drop-shadow(0 0 42px rgba(108, 92, 231, 0.55))
+    drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
 }
 
 .cinema-svg {
@@ -1310,80 +1323,59 @@ html.theme-day .nexus2-banner {
   height: auto;
   overflow: visible;
   clip-path: inset(0 100% 0 0);
-  animation: cinemaReveal 1.9s cubic-bezier(.22,.9,.3,1) .15s forwards;
+  animation: cinemaReveal 1.6s cubic-bezier(.22,.9,.3,1) .1s forwards;
 }
 
-/* Write-in reveal from left to right */
 @keyframes cinemaReveal {
   0% {
     clip-path: inset(0 100% 0 0);
-    opacity: 0.2;
+    opacity: 0.25;
   }
-  60% {
-    opacity: 1;
-  }
+  60% { opacity: 1; }
   100% {
     clip-path: inset(0 0 0 0);
     opacity: 1;
   }
 }
 
-/* Permanent subtle 3D float */
 @keyframes cinemaFloat3D {
   0%, 100% { transform: rotateX(0deg) rotateY(0deg) translateZ(0) scale(1); }
-  25%      { transform: rotateX(5deg) rotateY(-5deg) translateZ(18px) scale(1.015); }
-  50%      { transform: rotateX(0deg) rotateY(5deg) translateZ(26px) scale(1.025); }
-  75%      { transform: rotateX(-5deg) rotateY(-4deg) translateZ(18px) scale(1.015); }
+  25%      { transform: rotateX(4deg) rotateY(-4deg) translateZ(14px) scale(1.012); }
+  50%      { transform: rotateX(0deg) rotateY(4deg) translateZ(20px) scale(1.02); }
+  75%      { transform: rotateX(-4deg) rotateY(-3deg) translateZ(14px) scale(1.012); }
 }
 
-/* Soft purple aura behind */
+/* Icy aura behind CINEMA */
 .cinema-hero::before {
   content: '';
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  width: 78%; height: 80%;
+  width: 82%; height: 85%;
   background: radial-gradient(circle,
-    rgba(108, 92, 231, 0.42) 0%,
-    rgba(74, 63, 191, 0.16) 45%,
+    rgba(150, 205, 255, 0.24) 0%,
+    rgba(108, 92, 231, 0.18) 40%,
     transparent 72%);
-  filter: blur(70px);
+  filter: blur(55px);
   animation: cinemaPulse 4s ease-in-out infinite;
   z-index: 0;
   pointer-events: none;
 }
 
-/* Slow light sweep */
-.cinema-hero::after {
-  content: '';
-  position: absolute;
-  top: 0; left: -100%;
-  width: 55%; height: 100%;
-  background: linear-gradient(90deg,
-    transparent,
-    rgba(162, 155, 254, 0.14),
-    transparent);
-  animation: cinemaSweep 5.5s linear infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-
 @keyframes cinemaPulse {
-  0%, 100% { opacity: 0.5; transform: translate(-50%,-50%) scale(1); }
-  50%      { opacity: 0.85; transform: translate(-50%,-50%) scale(1.14); }
-}
-
-@keyframes cinemaSweep {
-  0%   { left: -100%; }
-  100% { left: 100%; }
+  0%, 100% { opacity: 0.55; transform: translate(-50%,-50%) scale(1); }
+  50%      { opacity: 0.9;  transform: translate(-50%,-50%) scale(1.12); }
 }
 
 @media (max-width: 600px) {
-  .cinema-hero { padding: 26px 8px 22px; }
+  .cinema-hero {
+    padding: 0 4px 8px;
+    min-height: 96px;
+  }
   .cinema-title-wrap {
     filter:
-      drop-shadow(2px 2px 0 rgba(74, 63, 191, 0.85))
-      drop-shadow(0 0 12px rgba(108, 92, 231, 0.75))
-      drop-shadow(0 0 30px rgba(123, 79, 191, 0.4));
+      drop-shadow(0 0 10px rgba(150, 205, 255, 0.6))
+      drop-shadow(0 0 26px rgba(108, 92, 231, 0.5))
+      drop-shadow(0 5px 9px rgba(0, 0, 0, 0.65));
   }
 }
