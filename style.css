@@ -27,11 +27,11 @@ footer .watermark { color: #888; font-size: 0.9rem; }
 footer .watermark strong { color: #a29bfe; }
 
 /* =========================================
-   VERSATILE EXPERIENCES — HERO + NUMBER LIST
+   HERO
    ========================================= */
 .ve-hero {
   text-align: center;
-  padding: 60px 20px 30px;
+  padding: 55px 20px 25px;
 }
 
 .ve-title {
@@ -45,34 +45,37 @@ footer .watermark strong { color: #a29bfe; }
   text-shadow: 0 0 24px rgba(108, 92, 231, 0.35);
 }
 
-.ve-back {
-  display: inline-block;
-  margin-top: 14px;
-  font-size: 0.85rem;
-  color: #a29bfe;
-  padding: 6px 14px;
-  border: 1px solid rgba(108, 92, 231, 0.35);
-  border-radius: 20px;
-  background: rgba(108, 92, 231, 0.12);
-  transition: all 0.2s ease;
-}
-.ve-back:hover {
-  background: #6c5ce7;
-  color: #fff;
-}
-
-.ve-list-section {
+/* =========================================
+   MAIN SECTIONS
+   ========================================= */
+.ve-main {
   max-width: 760px;
   width: 95%;
   margin: 0 auto 40px auto;
-  padding: 0 4px;
 }
 
+.ve-section {
+  margin-bottom: 38px;
+}
+
+.ve-section-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #a29bfe;
+  margin-bottom: 14px;
+  padding-left: 10px;
+  border-left: 3px solid #6c5ce7;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================
+   NUMBER LIST
+   ========================================= */
 .ve-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   margin: 0;
   padding: 0;
 }
@@ -81,27 +84,23 @@ footer .watermark strong { color: #a29bfe; }
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 16px;
+  padding: 12px 15px;
   background: #141414;
-  border: 1px solid rgba(108, 92, 231, 0.2);
+  border: 1px solid rgba(108, 92, 231, 0.18);
   border-radius: 12px;
   color: #fff;
-  transition: all 0.2s ease;
-}
-a.ve-item:hover {
-  background: rgba(108, 92, 231, 0.15);
-  border-color: #6c5ce7;
-  transform: translateX(3px);
+  user-select: none;
+  cursor: default;
 }
 
 .ve-num {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: rgba(108, 92, 231, 0.2);
   border: 1px solid rgba(108, 92, 231, 0.45);
   color: #a29bfe;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -111,13 +110,13 @@ a.ve-item:hover {
 
 .ve-name {
   flex: 1;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: #e8e6f2;
 }
 
 .ve-year {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: #888;
   font-weight: 500;
   flex-shrink: 0;
@@ -127,9 +126,10 @@ a.ve-item:hover {
    RESPONSIVE
    ========================================= */
 @media (max-width: 600px) {
-  .ve-hero { padding: 40px 14px 22px; }
+  .ve-hero { padding: 38px 14px 20px; }
   .ve-title { font-size: clamp(1.9rem, 10vw, 3.2rem); }
-  .ve-item { padding: 12px 12px; gap: 10px; }
-  .ve-name { font-size: 0.88rem; }
-  .ve-year { font-size: 0.74rem; }
+  .ve-section-title { font-size: 1.15rem; }
+  .ve-item { padding: 10px 12px; gap: 10px; }
+  .ve-name { font-size: 0.86rem; }
+  .ve-year { font-size: 0.72rem; }
 }
