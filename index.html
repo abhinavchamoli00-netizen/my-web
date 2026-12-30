@@ -1,4 +1,4 @@
-'<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta name="google-site-verification" content="askJ-CqIzxJA-LzXD1_WQZAUIK2jh_bzpk-PXKLvrfk" />
@@ -8,6 +8,118 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- Admin Panel ke liye inline CSS -->
+  <style>
+    .ve-admin-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(4px);
+      z-index: 99999;
+      padding: 16px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .ve-admin-overlay.active { display: flex; }
+    .ve-code-view,
+    .ve-panel-view {
+      background: #141414;
+      border: 1px solid rgba(108, 92, 231, 0.55);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.8);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .ve-code-view h3,
+    .ve-panel-header h3 { color: #a29bfe; font-size: 1.05rem; margin-bottom: 14px; }
+    .ve-code-view input {
+      width: 100%; padding: 14px; background: #1c1b22;
+      border: 1px solid rgba(108, 92, 231, 0.4); border-radius: 10px;
+      color: #fff; font-family: inherit; font-size: 1rem;
+      margin-bottom: 12px; outline: none; -webkit-appearance: none;
+      text-align: center; letter-spacing: 4px;
+    }
+    .ve-code-view input:focus { border-color: #6c5ce7; }
+    .ve-code-view button {
+      width: 100%; padding: 13px; background: #6c5ce7;
+      border: none; border-radius: 10px; color: #fff;
+      font-family: inherit; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; margin-bottom: 10px;
+    }
+    .ve-code-view button:disabled { opacity: 0.5; cursor: not-allowed; }
+    #veCodeError { font-size: 0.82rem; min-height: 20px; margin-bottom: 8px; text-align: center; color: #e74c3c; }
+    .ve-close-btn {
+      width: 100%; padding: 10px; background: rgba(231, 76, 60, 0.15);
+      border: 1px solid rgba(231, 76, 60, 0.45); border-radius: 10px;
+      color: #e74c3c; font-family: inherit; font-weight: 600;
+      font-size: 0.85rem; cursor: pointer;
+    }
+    .ve-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .ve-panel-header .ve-close-btn { width: auto; padding: 6px 12px; font-size: 1rem; min-width: 36px; }
+    .ve-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .ve-tab {
+      flex: 1; min-width: 70px; padding: 9px 10px;
+      background: rgba(108, 92, 231, 0.15); border: 1px solid rgba(108, 92, 231, 0.35);
+      border-radius: 10px; color: #a29bfe; font-family: inherit;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .ve-tab.active { background: #6c5ce7; color: #fff; border-color: #6c5ce7; }
+    .ve-add-form { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .ve-add-form input {
+      padding: 10px; background: #1c1b22; border: 1px solid rgba(108, 92, 231, 0.4);
+      border-radius: 8px; color: #fff; font-family: inherit;
+      font-size: 0.85rem; outline: none; -webkit-appearance: none;
+    }
+    .ve-add-form input:focus { border-color: #6c5ce7; }
+    #veSeq { width: 58px; }
+    #veName { flex: 1; min-width: 110px; }
+    #veYear { width: 66px; }
+    #veAddBtn {
+      padding: 10px 14px; background: #6c5ce7; border: none; border-radius: 8px;
+      color: #fff; font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .ve-admin-list {
+      list-style: none; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+      display: flex; flex-direction: column; gap: 6px; padding: 0;
+    }
+    .ve-admin-item {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      background: #1c1b22; border: 1px solid rgba(108, 92, 231, 0.2);
+      border-radius: 8px; font-size: 0.82rem;
+    }
+    .ve-admin-seq {
+      width: 24px; height: 24px; border-radius: 50%; background: rgba(108, 92, 231, 0.25);
+      color: #a29bfe; font-size: 0.7rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ve-admin-name { flex: 1; color: #e8e6f2; font-weight: 600; word-break: break-word; }
+    .ve-admin-year { color: #888; font-size: 0.75rem; flex-shrink: 0; }
+    .ve-del-btn {
+      width: 26px; height: 26px; border-radius: 50%; background: rgba(231, 76, 60, 0.15);
+      border: 1px solid rgba(231, 76, 60, 0.45); color: #e74c3c; font-size: 0.8rem;
+      cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .ve-empty { color: #666; text-align: center; padding: 14px; font-style: italic; font-size: 0.82rem; list-style: none; }
+    .ve-panel-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .ve-save {
+      flex: 1; padding: 13px; background: #6c5ce7; border: none; border-radius: 10px;
+      color: #fff; font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    }
+    .ve-copy {
+      flex: 1; padding: 13px; background: rgba(108, 92, 231, 0.15);
+      border: 1px solid rgba(108, 92, 231, 0.45); border-radius: 10px;
+      color: #a29bfe; font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .ve-note { font-size: 0.72rem; color: #888; margin-top: 10px; line-height: 1.45; text-align: center; }
+    .ve-note b { color: #a29bfe; }
+  </style>
 </head>
 <body>
 
@@ -49,11 +161,11 @@
     <p class="contact">abhinavchamoli00@gmail.com</p>
   </footer>
 
-  <!-- ===== Hidden Admin Overlay ===== -->
+  <!-- ===== Hidden Admin Modal ===== -->
   <div class="ve-admin-overlay" id="veAdminOverlay">
     <div class="ve-code-view" id="veCodeView">
-      <h3>🔐 Enter Access Code</h3>
-      <input type="password" id="veCodeInput" placeholder="Access code" autocomplete="off">
+      <h3>🔐 Enter 4-Digit Code</h3>
+      <input type="password" id="veCodeInput" placeholder="• • • •" maxlength="4" inputmode="numeric" autocomplete="off">
       <button id="veCodeBtn">Unlock</button>
       <p id="veCodeError"></p>
       <button class="ve-close-btn" id="veCodeClose">Cancel</button>
@@ -85,22 +197,102 @@
         <div class="ve-panel-actions">
           <button id="veSaveBtn" class="ve-save">💾 Apply (Save)</button>
         </div>
-        <div class="ve-panel-actions" style="margin-top:8px">
-          <button id="veCopyBtn" class="ve-copy">📋 Copy data.js for GitHub</button>
+        <div class="ve-panel-actions">
+          <button id="veCopyBtn" class="ve-copy">📋 Copy data.js</button>
         </div>
-        <p class="ve-note">💡 <b>Apply</b> → same device pe turant live. <b>Copy data.js</b> → GitHub pe paste karke sabke liye live karo.</p>
+        <p class="ve-note">💡 <b>Apply</b> → same device pe live. <b>Copy data.js</b> → GitHub pe paste karke sabke liye live.</p>
       </div>
     </div>
   </div>
 
-  <script src="data.js"></script>
-  <script src="content-loader.js"></script>
   <script>
   (function () {
-    const CORRECT_CODE = '4234343423423312321331231312313';
+    const CORRECT_CODE = '7391'; // 👈 Naya 4-digit code
     const MAX_ATTEMPTS = 3;
     const LOCK_MS = 60 * 60 * 1000;
     const CLICKS_NEEDED = 5;
+    const STORAGE_KEY = 'nexusVEContent';
+
+    const DEFAULT_DATA = {
+      movies: [
+        { seq: 1, name: 'Fight Club', year: '1999' },
+        { seq: 2, name: 'Forrest Gump', year: '1994' },
+        { seq: 3, name: 'Apollo 13', year: '1995' },
+        { seq: 4, name: 'Cast Away', year: '2000' },
+        { seq: 5, name: 'Gravity', year: '2013' },
+        { seq: 6, name: 'Inception', year: '2010' },
+        { seq: 7, name: 'Interstellar', year: '2014' },
+        { seq: 8, name: 'Into the Wild', year: '2007' },
+        { seq: 9, name: 'Looper', year: '2012' },
+        { seq: 10, name: 'Meet Joe Black', year: '1998' },
+        { seq: 11, name: 'Memento', year: '2000' },
+        { seq: 12, name: 'Number 23', year: '2007' },
+        { seq: 13, name: 'Project Hail Mary', year: '2026' },
+        { seq: 14, name: 'Seven', year: '1995' },
+        { seq: 15, name: 'Shutter Island', year: '2010' },
+        { seq: 16, name: 'Tenet', year: '2020' },
+        { seq: 17, name: 'The Martian', year: '2015' },
+        { seq: 18, name: 'The Matrix', year: '1999' },
+        { seq: 19, name: 'The Shawshank Redemption', year: '1994' },
+        { seq: 20, name: 'Perks of Being a Wallflower', year: '2012' },
+        { seq: 21, name: 'The Prestige', year: '2006' },
+        { seq: 22, name: 'The Social Network', year: '2010' },
+        { seq: 23, name: 'Who Am I', year: '2014' },
+        { seq: 24, name: 'Obsession', year: '—' },
+        { seq: 25, name: 'Insidious: Out of the Further', year: '2026' },
+        { seq: 26, name: 'Event Horizon', year: '1997' },
+        { seq: 27, name: 'The Exorcist', year: '1973' },
+        { seq: 28, name: 'Bring Her Back', year: '2025' },
+        { seq: 29, name: 'When Evil Lurks', year: '2023' }
+      ],
+      games: [{ seq: 1, name: 'Red Dead Redemption (RDR1)', year: '2010' }],
+      marvel: [
+        { seq: 1, name: 'Iron Man', year: '2008' },
+        { seq: 2, name: 'Iron Man 2', year: '2010' },
+        { seq: 3, name: 'Spider-Man 2', year: '2004' },
+        { seq: 4, name: 'Thor', year: '2011' }
+      ],
+      reading: [
+        { seq: 1, name: 'दीवार में एक खिड़की रहती थी', year: '—' },
+        { seq: 2, name: 'गुनाहों का देवता', year: '—' }
+      ]
+    };
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function loadContent() {
+      let base = (window.NEXUS_DATA && typeof window.NEXUS_DATA === 'object')
+        ? window.NEXUS_DATA : DEFAULT_DATA;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            return {
+              movies: Array.isArray(parsed.movies) ? parsed.movies : (base.movies || []),
+              games: Array.isArray(parsed.games) ? parsed.games : (base.games || []),
+              marvel: Array.isArray(parsed.marvel) ? parsed.marvel : (base.marvel || []),
+              reading: Array.isArray(parsed.reading) ? parsed.reading : (base.reading || [])
+            };
+          }
+        }
+      } catch (e) {}
+      return {
+        movies: base.movies || [],
+        games: base.games || [],
+        marvel: base.marvel || [],
+        reading: base.reading || []
+      };
+    }
+
+    function saveContent(c) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); } catch (e) {}
+      window.NEXUS_DATA = c;
+    }
 
     const trigger = document.getElementById('adminTrigger');
     const overlay = document.getElementById('veAdminOverlay');
@@ -117,23 +309,24 @@
     const copyBtn = document.getElementById('veCopyBtn');
 
     let clickCount = 0, clickTimer = null;
-    let content = NEXUS.load();
+    let content = loadContent();
     let currentCat = 'movies';
     let dirty = false;
 
-    // 5 clicks on "Abhinav"
     trigger.addEventListener('click', () => {
       clickCount++;
       clearTimeout(clickTimer);
-      clickTimer = setTimeout(() => { clickCount = 0; }, 1500);
-      if (clickCount >= CLICKS_NEEDED) { clickCount = 0; openCode(); }
+      clickTimer = setTimeout(() => { clickCount = 0; }, 1600);
+      if (clickCount >= CLICKS_NEEDED) {
+        clickCount = 0;
+        openCode();
+      }
     });
 
     function checkLock() {
       const lockUntil = parseInt(localStorage.getItem('veAdminLockUntil') || '0', 10);
       if (lockUntil && Date.now() < lockUntil) {
-        const mins = Math.ceil((lockUntil - Date.now()) / 60000);
-        return { locked: true, mins };
+        return { locked: true, mins: Math.ceil((lockUntil - Date.now()) / 60000) };
       }
       if (lockUntil && Date.now() >= lockUntil) {
         localStorage.removeItem('veAdminLockUntil');
@@ -150,12 +343,11 @@
       codeInput.value = '';
       if (lk.locked) {
         codeError.textContent = '🔒 Locked. Try again in ' + lk.mins + ' min.';
-        codeError.style.color = '#e74c3c';
         codeBtn.disabled = true;
       } else {
         codeError.textContent = '';
         codeBtn.disabled = false;
-        setTimeout(() => codeInput.focus(), 120);
+        setTimeout(() => codeInput.focus(), 150);
       }
     }
 
@@ -165,10 +357,22 @@
       dirty = false;
     }
 
+    function unlockPanel() {
+      localStorage.removeItem('veAdminAttempts');
+      localStorage.removeItem('veAdminLockUntil');
+      content = loadContent();
+      currentCat = 'movies';
+      document.querySelectorAll('.ve-tab').forEach(t => t.classList.remove('active'));
+      const firstTab = document.querySelector('.ve-tab[data-cat="movies"]');
+      if (firstTab) firstTab.classList.add('active');
+      renderList();
+      codeView.style.display = 'none';
+      panelView.style.display = 'block';
+    }
+
     codeBtn.addEventListener('click', () => {
       const lk = checkLock();
       if (lk.locked) return;
-
       const code = codeInput.value.trim();
       if (code !== CORRECT_CODE) {
         let attempts = parseInt(localStorage.getItem('veAdminAttempts') || '0', 10) + 1;
@@ -180,19 +384,9 @@
           localStorage.setItem('veAdminAttempts', String(attempts));
           codeError.textContent = '❌ Wrong code. ' + (MAX_ATTEMPTS - attempts) + ' attempt(s) left.';
         }
-        codeError.style.color = '#e74c3c';
         return;
       }
-
-      localStorage.removeItem('veAdminAttempts');
-      localStorage.removeItem('veAdminLockUntil');
-      content = NEXUS.load();
-      currentCat = 'movies';
-      document.querySelectorAll('.ve-tab').forEach(t => t.classList.remove('active'));
-      document.querySelector('.ve-tab[data-cat="movies"]').classList.add('active');
-      renderList();
-      codeView.style.display = 'none';
-      panelView.style.display = 'block';
+      unlockPanel();
     });
 
     codeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') codeBtn.click(); });
@@ -216,9 +410,9 @@
       }
       adminList.innerHTML = list.map((item, i) =>
         '<li class="ve-admin-item">' +
-        '<span class="ve-admin-seq">' + NEXUS.esc(item.seq) + '</span>' +
-        '<span class="ve-admin-name">' + NEXUS.esc(item.name) + '</span>' +
-        '<span class="ve-admin-year">' + NEXUS.esc(item.year || '—') + '</span>' +
+        '<span class="ve-admin-seq">' + esc(item.seq) + '</span>' +
+        '<span class="ve-admin-name">' + esc(item.name) + '</span>' +
+        '<span class="ve-admin-year">' + esc(item.year || '—') + '</span>' +
         '<button class="ve-del-btn" data-index="' + i + '">✕</button>' +
         '</li>'
       ).join('');
@@ -237,17 +431,15 @@
       const seqInput = document.getElementById('veSeq');
       const nameInput = document.getElementById('veName');
       const yearInput = document.getElementById('veYear');
-
       const seq = parseInt(seqInput.value, 10) || 0;
       const name = nameInput.value.trim();
       const year = yearInput.value.trim() || '—';
 
       if (!name) { alert('Name required'); nameInput.focus(); return; }
-      if (!content[currentCat]) content[currentCat] = [];
+      if (!Array.isArray(content[currentCat])) content[currentCat] = [];
       content[currentCat].push({
         seq: seq || content[currentCat].length + 1,
-        name: name,
-        year: year
+        name, year
       });
       dirty = true;
       seqInput.value = ''; nameInput.value = ''; yearInput.value = '';
@@ -255,7 +447,7 @@
     });
 
     saveBtn.addEventListener('click', () => {
-      NEXUS.save(content);
+      saveContent(content);
       dirty = false;
       saveBtn.textContent = '✅ Saved! Live now';
       setTimeout(() => { saveBtn.textContent = '💾 Apply (Save)'; }, 1800);
@@ -265,8 +457,7 @@
       const dataStr = 'window.NEXUS_DATA = ' + JSON.stringify(content, null, 2) + ';';
       try {
         await navigator.clipboard.writeText(dataStr);
-        copyBtn.textContent = '✅ Copied! GitHub me data.js me paste kar';
-        setTimeout(() => { copyBtn.textContent = '📋 Copy data.js for GitHub'; }, 2500);
+        copyBtn.textContent = '✅ Copied!';
       } catch (e) {
         const ta = document.createElement('textarea');
         ta.value = dataStr;
@@ -274,11 +465,13 @@
         ta.select();
         try { document.execCommand('copy'); copyBtn.textContent = '✅ Copied!'; } catch (err) { alert('Copy failed'); }
         document.body.removeChild(ta);
-        setTimeout(() => { copyBtn.textContent = '📋 Copy data.js for GitHub'; }, 2500);
       }
+      setTimeout(() => { copyBtn.textContent = '📋 Copy data.js'; }, 2000);
     });
+
+    window.NEXUS = { load: loadContent, save: saveContent, esc: esc };
   })();
   </script>
 
 </body>
-</html>'
+</html>
