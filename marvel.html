@@ -44,10 +44,40 @@
     <p class="contact">abhinavchamoli00@gmail.com</p>
   </footer>
 
-  <script src="data.js"></script>
-  <script src="content-loader.js"></script>
   <script>
-    NEXUS.renderList(document.getElementById('veList'), NEXUS.load().marvel);
+  (function () {
+    const DEFAULT_ITEMS = [
+      { seq: 1, name: 'Iron Man', year: '2008' },
+      { seq: 2, name: 'Iron Man 2', year: '2010' },
+      { seq: 3, name: 'Spider-Man 2', year: '2004' },
+      { seq: 4, name: 'Thor', year: '2011' }
+    ];
+
+    let items = DEFAULT_ITEMS;
+    try {
+      const saved = JSON.parse(localStorage.getItem('nexusVEContent') || 'null');
+      if (saved && Array.isArray(saved.marvel)) {
+        items = saved.marvel;
+      }
+    } catch (e) {}
+
+    const esc = (s) => String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const list = document.getElementById('veList');
+    if (!items.length) {
+      list.innerHTML = '<li class="ve-item"><span class="ve-name" style="color:#666">No items yet</span></li>';
+    } else {
+      list.innerHTML = items.map(m =>
+        '<li class="ve-item">' +
+          '<span class="ve-num">' + esc(m.seq) + '</span>' +
+          '<span class="ve-name">' + esc(m.name) + '</span>' +
+          '<span class="ve-year">' + esc(m.year || '—') + '</span>' +
+        '</li>'
+      ).join('');
+    }
+  })();
   </script>
 
 </body>

@@ -44,10 +44,38 @@
     <p class="contact">abhinavchamoli00@gmail.com</p>
   </footer>
 
-  <script src="data.js"></script>
-  <script src="content-loader.js"></script>
   <script>
-    NEXUS.renderList(document.getElementById('veList'), NEXUS.load().reading);
+  (function () {
+    const DEFAULT_ITEMS = [
+      { seq: 1, name: 'दीवार में एक खिड़की रहती थी', year: '—' },
+      { seq: 2, name: 'गुनाहों का देवता', year: '—' }
+    ];
+
+    let items = DEFAULT_ITEMS;
+    try {
+      const saved = JSON.parse(localStorage.getItem('nexusVEContent') || 'null');
+      if (saved && Array.isArray(saved.reading)) {
+        items = saved.reading;
+      }
+    } catch (e) {}
+
+    const esc = (s) => String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const list = document.getElementById('veList');
+    if (!items.length) {
+      list.innerHTML = '<li class="ve-item"><span class="ve-name" style="color:#666">No items yet</span></li>';
+    } else {
+      list.innerHTML = items.map(m =>
+        '<li class="ve-item">' +
+          '<span class="ve-num">' + esc(m.seq) + '</span>' +
+          '<span class="ve-name">' + esc(m.name) + '</span>' +
+          '<span class="ve-year">' + esc(m.year || '—') + '</span>' +
+        '</li>'
+      ).join('');
+    }
+  })();
   </script>
 
 </body>
