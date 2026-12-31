@@ -9,116 +9,108 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
-  <!-- Admin Panel ke liye inline CSS -->
   <style>
     .ve-admin-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(4px);
-      z-index: 99999;
-      padding: 16px;
-      overflow-y: auto;
-      align-items: flex-start;
-      justify-content: center;
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(4px);
+      z-index: 99999; padding: 16px; overflow-y: auto;
+      align-items: flex-start; justify-content: center;
     }
     .ve-admin-overlay.active { display: flex; }
-    .ve-code-view,
-    .ve-panel-view {
-      background: #141414;
-      border: 1px solid rgba(108, 92, 231, 0.55);
-      border-radius: 16px;
-      padding: 20px;
-      width: 100%;
-      max-width: 480px;
-      margin: auto;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.8);
-      color: #fff;
-      font-family: 'Space Grotesk', sans-serif;
+    .ve-code-view, .ve-panel-view {
+      background: #141414; border: 1px solid rgba(108, 92, 231, 0.55);
+      border-radius: 16px; padding: 20px; width: 100%; max-width: 480px;
+      margin: auto; box-shadow: 0 12px 40px rgba(0,0,0,0.8);
+      color: #fff; font-family: 'Space Grotesk', sans-serif;
     }
-    .ve-code-view h3,
-    .ve-panel-header h3 { color: #a29bfe; font-size: 1.05rem; margin-bottom: 14px; }
+    .ve-code-view h3, .ve-panel-header h3 { color: #a29bfe; font-size: 1.05rem; margin-bottom: 14px; }
     .ve-code-view input {
       width: 100%; padding: 14px; background: #1c1b22;
       border: 1px solid rgba(108, 92, 231, 0.4); border-radius: 10px;
       color: #fff; font-family: inherit; font-size: 1rem;
-      margin-bottom: 12px; outline: none; -webkit-appearance: none;
-      text-align: center; letter-spacing: 4px;
+      margin-bottom: 12px; outline: none; text-align: center; letter-spacing: 4px;
     }
-    .ve-code-view input:focus { border-color: #6c5ce7; }
     .ve-code-view button {
-      width: 100%; padding: 13px; background: #6c5ce7;
-      border: none; border-radius: 10px; color: #fff;
-      font-family: inherit; font-weight: 700; font-size: 0.95rem;
-      cursor: pointer; margin-bottom: 10px;
+      width: 100%; padding: 13px; background: #6c5ce7; border: none;
+      border-radius: 10px; color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-bottom: 10px;
     }
-    .ve-code-view button:disabled { opacity: 0.5; cursor: not-allowed; }
     #veCodeError { font-size: 0.82rem; min-height: 20px; margin-bottom: 8px; text-align: center; color: #e74c3c; }
     .ve-close-btn {
       width: 100%; padding: 10px; background: rgba(231, 76, 60, 0.15);
       border: 1px solid rgba(231, 76, 60, 0.45); border-radius: 10px;
-      color: #e74c3c; font-family: inherit; font-weight: 600;
-      font-size: 0.85rem; cursor: pointer;
+      color: #e74c3c; font-weight: 600; font-size: 0.85rem; cursor: pointer;
     }
     .ve-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
     .ve-panel-header .ve-close-btn { width: auto; padding: 6px 12px; font-size: 1rem; min-width: 36px; }
     .ve-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
     .ve-tab {
-      flex: 1; min-width: 70px; padding: 9px 10px;
-      background: rgba(108, 92, 231, 0.15); border: 1px solid rgba(108, 92, 231, 0.35);
-      border-radius: 10px; color: #a29bfe; font-family: inherit;
-      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      flex: 1; min-width: 70px; padding: 9px 10px; background: rgba(108, 92, 231, 0.15);
+      border: 1px solid rgba(108, 92, 231, 0.35); border-radius: 10px;
+      color: #a29bfe; font-size: 0.8rem; font-weight: 600; cursor: pointer;
     }
     .ve-tab.active { background: #6c5ce7; color: #fff; border-color: #6c5ce7; }
-    .ve-add-form { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .ve-add-form { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
     .ve-add-form input {
       padding: 10px; background: #1c1b22; border: 1px solid rgba(108, 92, 231, 0.4);
-      border-radius: 8px; color: #fff; font-family: inherit;
-      font-size: 0.85rem; outline: none; -webkit-appearance: none;
+      border-radius: 8px; color: #fff; font-size: 0.85rem; outline: none;
     }
-    .ve-add-form input:focus { border-color: #6c5ce7; }
-    #veSeq { width: 58px; }
-    #veName { flex: 1; min-width: 110px; }
-    #veYear { width: 66px; }
+    #veSeq { width: 54px; }
+    #veName { flex: 1; min-width: 100px; }
+    #veAuthor { flex: 1; min-width: 100px; }
+    #veYear { width: 62px; }
     #veAddBtn {
-      padding: 10px 14px; background: #6c5ce7; border: none; border-radius: 8px;
-      color: #fff; font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      padding: 10px 12px; background: #6c5ce7; border: none; border-radius: 8px;
+      color: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
+    .ve-hint { font-size: 0.68rem; color: #888; margin-bottom: 12px; text-align: center; }
     .ve-admin-list {
-      list-style: none; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+      list-style: none; max-height: 250px; overflow-y: auto; margin-bottom: 12px;
       display: flex; flex-direction: column; gap: 6px; padding: 0;
     }
     .ve-admin-item {
-      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      display: flex; align-items: center; gap: 6px; padding: 8px 8px;
       background: #1c1b22; border: 1px solid rgba(108, 92, 231, 0.2);
-      border-radius: 8px; font-size: 0.82rem;
+      border-radius: 8px; font-size: 0.8rem;
     }
     .ve-admin-seq {
-      width: 24px; height: 24px; border-radius: 50%; background: rgba(108, 92, 231, 0.25);
-      color: #a29bfe; font-size: 0.7rem; font-weight: 700;
+      width: 22px; height: 22px; border-radius: 50%; background: rgba(108, 92, 231, 0.25);
+      color: #a29bfe; font-size: 0.68rem; font-weight: 700;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .ve-admin-name { flex: 1; color: #e8e6f2; font-weight: 600; word-break: break-word; }
-    .ve-admin-year { color: #888; font-size: 0.75rem; flex-shrink: 0; }
+    .ve-admin-info {
+      flex: 1; min-width: 0;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .ve-admin-name {
+      color: #e8e6f2; font-weight: 600; font-size: 0.8rem;
+      word-break: break-word;
+    }
+    .ve-admin-sub {
+      color: #a29bfe; font-size: 0.68rem; font-style: italic;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ve-mini-btn {
+      width: 24px; height: 24px; border-radius: 6px; background: rgba(108,92,231,0.15);
+      border: 1px solid rgba(108,92,231,0.35); color: #a29bfe; font-size: 0.75rem;
+      cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
     .ve-del-btn {
-      width: 26px; height: 26px; border-radius: 50%; background: rgba(231, 76, 60, 0.15);
-      border: 1px solid rgba(231, 76, 60, 0.45); color: #e74c3c; font-size: 0.8rem;
+      width: 24px; height: 24px; border-radius: 50%; background: rgba(231, 76, 60, 0.15);
+      border: 1px solid rgba(231, 76, 60, 0.45); color: #e74c3c; font-size: 0.75rem;
       cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
     }
     .ve-empty { color: #666; text-align: center; padding: 14px; font-style: italic; font-size: 0.82rem; list-style: none; }
     .ve-panel-actions { display: flex; gap: 8px; margin-top: 8px; }
     .ve-save {
-      flex: 1; padding: 13px; background: #6c5ce7; border: none; border-radius: 10px;
-      color: #fff; font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      flex: 1; padding: 12px; background: #6c5ce7; border: none; border-radius: 10px;
+      color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer;
     }
     .ve-copy {
-      flex: 1; padding: 13px; background: rgba(108, 92, 231, 0.15);
+      flex: 1; padding: 12px; background: rgba(108, 92, 231, 0.15);
       border: 1px solid rgba(108, 92, 231, 0.45); border-radius: 10px;
-      color: #a29bfe; font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      color: #a29bfe; font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
-    .ve-note { font-size: 0.72rem; color: #888; margin-top: 10px; line-height: 1.45; text-align: center; }
-    .ve-note b { color: #a29bfe; }
+    .ve-saved-msg { color: #2ecc71; font-size: 0.75rem; text-align: center; margin-top: 8px; min-height: 16px; }
   </style>
 </head>
 <body>
@@ -139,29 +131,20 @@
   <footer>
     <p class="watermark">
       Managed by <strong id="adminTrigger" style="cursor:pointer;-webkit-user-select:none;user-select:none;">Abhinav</strong>
-      <a href="https://github.com/abhinavchamoli00-netizen" target="_blank" aria-label="GitHub"
-         style="display:inline-flex;vertical-align:middle;margin-left:6px;width:26px;height:26px;border-radius:50%;background:rgba(108,92,231,.25);border:1px solid rgba(108,92,231,.5);color:#a29bfe;text-decoration:none;align-items:center;justify-content:center;">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:14px;height:14px;fill:currentColor;">
-          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-        </svg>
+      <a href="https://github.com/abhinavchamoli00-netizen" target="_blank" aria-label="GitHub" style="display:inline-flex;vertical-align:middle;margin-left:6px;width:26px;height:26px;border-radius:50%;background:rgba(108,92,231,.25);border:1px solid rgba(108,92,231,.5);color:#a29bfe;text-decoration:none;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
       </a>
-      <a href="https://x.com/abhinav_0999" target="_blank" aria-label="X (Twitter)"
-         style="display:inline-flex;vertical-align:middle;margin-left:6px;width:26px;height:26px;border-radius:50%;background:rgba(108,92,231,.25);border:1px solid rgba(108,92,231,.5);color:#a29bfe;text-decoration:none;align-items:center;justify-content:center;">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:13px;height:13px;fill:currentColor;">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-        </svg>
+      <a href="https://x.com/abhinav_0999" target="_blank" aria-label="X" style="display:inline-flex;vertical-align:middle;margin-left:6px;width:26px;height:26px;border-radius:50%;background:rgba(108,92,231,.25);border:1px solid rgba(108,92,231,.5);color:#a29bfe;text-decoration:none;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:currentColor;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
-      <a href="https://instagram.com/abhinav_chamoli0" target="_blank" aria-label="Instagram"
-         style="display:inline-flex;vertical-align:middle;margin-left:6px;width:26px;height:26px;border-radius:50%;background:rgba(108,92,231,.25);border:1px solid rgba(108,92,231,.5);color:#a29bfe;text-decoration:none;align-items:center;justify-content:center;">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:14px;height:14px;fill:currentColor;">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-        </svg>
+      <a href="https://instagram.com/abhinav_chamoli0" target="_blank" aria-label="Instagram" style="display:inline-flex;vertical-align:middle;margin-left:6px;width:26px;height:26px;border-radius:50%;background:rgba(108,92,231,.25);border:1px solid rgba(108,92,231,.5);color:#a29bfe;text-decoration:none;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
       </a>
     </p>
     <p class="contact">abhinavchamoli00@gmail.com</p>
   </footer>
 
-  <!-- ===== Hidden Admin Modal ===== -->
+  <!-- Admin Modal -->
   <div class="ve-admin-overlay" id="veAdminOverlay">
     <div class="ve-code-view" id="veCodeView">
       <h3>🔐 Enter 4-Digit Code</h3>
@@ -188,26 +171,26 @@
         <div class="ve-add-form">
           <input type="number" id="veSeq" placeholder="Seq" min="1" inputmode="numeric">
           <input type="text" id="veName" placeholder="Name" autocomplete="off">
+          <input type="text" id="veAuthor" placeholder="Author" autocomplete="off" style="display:none">
           <input type="text" id="veYear" placeholder="Year" inputmode="numeric">
           <button id="veAddBtn">+ Add</button>
         </div>
+        <p class="ve-hint">💡 Seq khali ya 1 daalega to <b>sabse upar (No. 1)</b> add hogi</p>
 
         <ul class="ve-admin-list" id="veAdminList"></ul>
 
         <div class="ve-panel-actions">
           <button id="veSaveBtn" class="ve-save">💾 Apply (Save)</button>
-        </div>
-        <div class="ve-panel-actions">
           <button id="veCopyBtn" class="ve-copy">📋 Copy data.js</button>
         </div>
-        <p class="ve-note">💡 <b>Apply</b> → same device pe live. <b>Copy data.js</b> → GitHub pe paste karke sabke liye live.</p>
+        <p class="ve-saved-msg" id="veSavedMsg"></p>
       </div>
     </div>
   </div>
 
   <script>
   (function () {
-    const CORRECT_CODE = '7391'; // 👈 Naya 4-digit code
+    const CORRECT_CODE = '7391';
     const MAX_ATTEMPTS = 3;
     const LOCK_MS = 60 * 60 * 1000;
     const CLICKS_NEEDED = 5;
@@ -253,20 +236,17 @@
         { seq: 4, name: 'Thor', year: '2011' }
       ],
       reading: [
-        { seq: 1, name: 'दीवार में एक खिड़की रहती थी', year: '—' },
-        { seq: 2, name: 'गुनाहों का देवता', year: '—' }
+        { seq: 1, name: 'दीवार में एक खिड़की रहती थी', author: '—', year: '—' },
+        { seq: 2, name: 'गुनाहों का देवता', author: 'धर्मवीर भारती', year: '1949' }
       ]
     };
 
     function esc(s) {
-      return String(s ?? '')
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
     function loadContent() {
-      let base = (window.NEXUS_DATA && typeof window.NEXUS_DATA === 'object')
-        ? window.NEXUS_DATA : DEFAULT_DATA;
+      let base = (window.NEXUS_DATA && typeof window.NEXUS_DATA === 'object') ? window.NEXUS_DATA : DEFAULT_DATA;
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
@@ -282,16 +262,21 @@
         }
       } catch (e) {}
       return {
-        movies: base.movies || [],
-        games: base.games || [],
-        marvel: base.marvel || [],
-        reading: base.reading || []
+        movies: (base.movies || []).slice(),
+        games: (base.games || []).slice(),
+        marvel: (base.marvel || []).slice(),
+        reading: (base.reading || []).slice()
       };
     }
 
     function saveContent(c) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); } catch (e) {}
       window.NEXUS_DATA = c;
+    }
+
+    function renumber(cat) {
+      if (!Array.isArray(content[cat])) return;
+      content[cat].forEach((it, i) => { it.seq = i + 1; });
     }
 
     const trigger = document.getElementById('adminTrigger');
@@ -307,20 +292,18 @@
     const addBtn = document.getElementById('veAddBtn');
     const saveBtn = document.getElementById('veSaveBtn');
     const copyBtn = document.getElementById('veCopyBtn');
+    const savedMsg = document.getElementById('veSavedMsg');
+    const authorInput = document.getElementById('veAuthor');
 
     let clickCount = 0, clickTimer = null;
     let content = loadContent();
     let currentCat = 'movies';
-    let dirty = false;
 
     trigger.addEventListener('click', () => {
       clickCount++;
       clearTimeout(clickTimer);
       clickTimer = setTimeout(() => { clickCount = 0; }, 1600);
-      if (clickCount >= CLICKS_NEEDED) {
-        clickCount = 0;
-        openCode();
-      }
+      if (clickCount >= CLICKS_NEEDED) { clickCount = 0; openCode(); }
     });
 
     function checkLock() {
@@ -351,10 +334,14 @@
       }
     }
 
-    function closeOverlay() {
-      if (dirty && !confirm('Unsaved changes. Close anyway?')) return;
-      overlay.classList.remove('active');
-      dirty = false;
+    function closeOverlay() { overlay.classList.remove('active'); }
+
+    function updateAuthorField() {
+      if (currentCat === 'reading') {
+        authorInput.style.display = '';
+      } else {
+        authorInput.style.display = 'none';
+      }
     }
 
     function unlockPanel() {
@@ -363,11 +350,13 @@
       content = loadContent();
       currentCat = 'movies';
       document.querySelectorAll('.ve-tab').forEach(t => t.classList.remove('active'));
-      const firstTab = document.querySelector('.ve-tab[data-cat="movies"]');
-      if (firstTab) firstTab.classList.add('active');
+      const first = document.querySelector('.ve-tab[data-cat="movies"]');
+      if (first) first.classList.add('active');
+      updateAuthorField();
       renderList();
       codeView.style.display = 'none';
       panelView.style.display = 'block';
+      savedMsg.textContent = '';
     }
 
     codeBtn.addEventListener('click', () => {
@@ -398,9 +387,18 @@
         document.querySelectorAll('.ve-tab').forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         currentCat = tab.dataset.cat;
+        updateAuthorField();
         renderList();
+        savedMsg.textContent = '';
       });
     });
+
+    function autoSave() {
+      renumber(currentCat);
+      saveContent(content);
+      savedMsg.textContent = '✅ Auto-saved! Live ho gaya';
+      setTimeout(() => { if (savedMsg.textContent.includes('Auto-saved')) savedMsg.textContent = ''; }, 2200);
+    }
 
     function renderList() {
       const list = content[currentCat] || [];
@@ -408,20 +406,45 @@
         adminList.innerHTML = '<li class="ve-empty">No items yet</li>';
         return;
       }
-      adminList.innerHTML = list.map((item, i) =>
-        '<li class="ve-admin-item">' +
-        '<span class="ve-admin-seq">' + esc(item.seq) + '</span>' +
-        '<span class="ve-admin-name">' + esc(item.name) + '</span>' +
-        '<span class="ve-admin-year">' + esc(item.year || '—') + '</span>' +
-        '<button class="ve-del-btn" data-index="' + i + '">✕</button>' +
-        '</li>'
-      ).join('');
+      adminList.innerHTML = list.map((item, i) => {
+        let sub;
+        if (currentCat === 'reading') {
+          sub = esc(item.author || '—') + ' · ' + esc(item.year || '—');
+        } else {
+          sub = esc(item.year || '—');
+        }
+        return '<li class="ve-admin-item">' +
+          '<span class="ve-admin-seq">' + esc(item.seq) + '</span>' +
+          '<div class="ve-admin-info">' +
+            '<span class="ve-admin-name">' + esc(item.name) + '</span>' +
+            '<span class="ve-admin-sub">' + sub + '</span>' +
+          '</div>' +
+          '<button class="ve-mini-btn" data-move="up" data-index="' + i + '">↑</button>' +
+          '<button class="ve-mini-btn" data-move="down" data-index="' + i + '">↓</button>' +
+          '<button class="ve-del-btn" data-index="' + i + '">✕</button>' +
+        '</li>';
+      }).join('');
 
       adminList.querySelectorAll('.ve-del-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = parseInt(btn.dataset.index, 10);
           content[currentCat].splice(idx, 1);
-          dirty = true;
+          autoSave();
+          renderList();
+        });
+      });
+
+      adminList.querySelectorAll('.ve-mini-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.index, 10);
+          const dir = btn.dataset.move;
+          const arr = content[currentCat];
+          if (dir === 'up' && idx > 0) {
+            [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+          } else if (dir === 'down' && idx < arr.length - 1) {
+            [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
+          }
+          autoSave();
           renderList();
         });
       });
@@ -431,42 +454,57 @@
       const seqInput = document.getElementById('veSeq');
       const nameInput = document.getElementById('veName');
       const yearInput = document.getElementById('veYear');
-      const seq = parseInt(seqInput.value, 10) || 0;
+
+      const rawSeq = parseInt(seqInput.value, 10);
       const name = nameInput.value.trim();
       const year = yearInput.value.trim() || '—';
 
       if (!name) { alert('Name required'); nameInput.focus(); return; }
+
+      const item = { seq: 1, name, year };
+      if (currentCat === 'reading') {
+        item.author = authorInput.value.trim() || '—';
+      }
+
       if (!Array.isArray(content[currentCat])) content[currentCat] = [];
-      content[currentCat].push({
-        seq: seq || content[currentCat].length + 1,
-        name, year
-      });
-      dirty = true;
-      seqInput.value = ''; nameInput.value = ''; yearInput.value = '';
+      const arr = content[currentCat];
+
+      if (isNaN(rawSeq) || rawSeq <= 1) {
+        arr.unshift(item);
+      } else {
+        const idx = Math.min(rawSeq - 1, arr.length);
+        arr.splice(idx, 0, item);
+      }
+
+      seqInput.value = '';
+      nameInput.value = '';
+      yearInput.value = '';
+      authorInput.value = '';
+
+      autoSave();
       renderList();
+      savedMsg.textContent = '✅ "' + name + '" add ho gaya + Saved!';
     });
 
     saveBtn.addEventListener('click', () => {
+      renumber(currentCat);
       saveContent(content);
-      dirty = false;
-      saveBtn.textContent = '✅ Saved! Live now';
-      setTimeout(() => { saveBtn.textContent = '💾 Apply (Save)'; }, 1800);
+      savedMsg.textContent = '✅ Saved! Ab page pe dekh';
     });
 
     copyBtn.addEventListener('click', async () => {
       const dataStr = 'window.NEXUS_DATA = ' + JSON.stringify(content, null, 2) + ';';
       try {
         await navigator.clipboard.writeText(dataStr);
-        copyBtn.textContent = '✅ Copied!';
+        savedMsg.textContent = '✅ Copy ho gaya! GitHub data.js me paste kar';
       } catch (e) {
         const ta = document.createElement('textarea');
         ta.value = dataStr;
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); copyBtn.textContent = '✅ Copied!'; } catch (err) { alert('Copy failed'); }
+        try { document.execCommand('copy'); savedMsg.textContent = '✅ Copied!'; } catch (err) { alert('Copy failed'); }
         document.body.removeChild(ta);
       }
-      setTimeout(() => { copyBtn.textContent = '📋 Copy data.js'; }, 2000);
     });
 
     window.NEXUS = { load: loadContent, save: saveContent, esc: esc };
